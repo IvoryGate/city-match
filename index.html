@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测测你适合哪座城市 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 中文字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--primary-gradient);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            min-height: 100vh;
+            color: #333;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* 动态渐变背景 */
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* 粒子背景 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float-particle 20s infinite linear;
+        }
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 页面通用 */
+        .page {
+            display: none;
+            flex: 1;
+            animation: fadeIn 0.3s ease;
+        }
+        .page.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 首页 */
+        .home-page {
+            text-align: center;
+            padding-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        /* Logo动画 */
+        .home-icon {
+            font-size: 6rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: logoPulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+        }
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.05) rotate(-2deg); }
+            50% { transform: scale(1) rotate(0deg); }
+            75% { transform: scale(1.05) rotate(2deg); }
+        }
+        /* 城市剪影装饰 */
+        .city-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);
+            pointer-events: none;
+        }
+        .home-title {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .home-subtitle {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .home-subtitle strong {
+            color: #FFD700;
+            font-size: 1.2em;
+        }
+        .feature-tags {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        .feature-tag {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .feature-tag:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        .start-btn {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            color: #764ba2;
+            border: none;
+            padding: 20px 70px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2), 0 5px 15px rgba(118,75,162,0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+        .start-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.25), 0 8px 20px rgba(118,75,162,0.4);
+        }
+        .start-btn:hover::before {
+            left: 100%;
+        }
+        .start-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+        
+        /* 答题页 - 毛玻璃卡片 */
+        .quiz-page {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 35px;
+            margin-top: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+        .progress-bar {
+            height: 8px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 4px;
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 100%;
+            border-radius: 4px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .question-num {
+            color: #764ba2;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 35px;
+            line-height: 1.6;
+            color: #2d3748;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .option-btn {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid rgba(102,126,234,0.1);
+            padding: 20px 24px;
+            border-radius: 16px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1.05rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        .option-btn:hover {
+            background: rgba(255,255,255,0.95);
+            border-color: rgba(102,126,234,0.3);
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(102,126,234,0.15);
+        }
+        .option-btn:hover::before {
+            transform: scaleY(1);
+        }
+        .option-btn.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #764ba2;
+            animation: pulse 0.3s ease;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* ===== 题目切换动画 ===== */
+        .question-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .question-slide {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .question-slide.slide-out-left {
+            animation: slideOutLeft 0.4s ease forwards;
+        }
+        .question-slide.slide-in-right {
+            animation: slideInRight 0.4s ease forwards;
+        }
+        @keyframes slideOutLeft {
+            from { opacity: 1; transform: translateX(0) scale(1); }
+            to { opacity: 0; transform: translateX(-100px) scale(0.95); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px) scale(0.95); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        
+        /* ===== 涟漪效果 ===== */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.3);
+            transform: scale(0);
+            animation: rippleEffect 0.6s ease-out;
+            pointer-events: none;
+        }
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        /* ===== 题目分类图标 ===== */
+        .question-category {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px 16px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            width: fit-content;
+        }
+        .category-icon {
+            font-size: 1.5rem;
+        }
+        .category-text {
+            font-size: 0.9rem;
+            color: #667eea;
+            font-weight: 500;
+        }
+        
+        /* 题目切换动画 */
+        .question-fade-out {
+            animation: fadeOut 0.2s ease forwards;
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(-20px); }
+        }
+        
+        /* 结果页动画 */
+        .best-match {
+            animation: slideUp 0.5s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 城市卡片 - 毛玻璃效果 */
+        .city-card {
+            background: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 18px 22px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        .city-card:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.9);
+            border-color: rgba(102,126,234,0.3);
+        }
+        
+        /* 标签样式 */
+        .city-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        .city-tag {
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(5px);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+        .city-tag:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.05);
+        }
+        
+        /* 描述文字 */
+        .city-desc {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ===== Phase 4: 增值功能 ===== */
+        
+        /* 分享卡片 */
+        .share-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .share-modal.active {
+            display: flex;
+        }
+        .share-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .share-card-canvas {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .share-card-city {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+        .share-card-match {
+            font-size: 1.2rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .share-card-tags {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .share-card-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .share-card-qr {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 12px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .share-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .share-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .share-btn.primary {
+            background: white;
+            color: #764ba2;
+            font-weight: 600;
+        }
+        .share-btn.secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* 收藏按钮 */
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .favorite-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+        .favorite-btn.active {
+            background: #ff6b6b;
+        }
+        
+        /* 收藏列表 */
+        .favorites-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 16px;
+        }
+        .favorites-title {
+            font-size: 1rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .favorites-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .favorite-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .favorite-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .favorite-item-name {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .favorite-item-match {
+            color: #764ba2;
+            font-weight: 600;
+        }
+        .favorite-delete {
+            background: none;
+            border: none;
+            color: #fc8181;
+            cursor: pointer;
+            padding: 4px 8px;
+            font-size: 1.1rem;
+        }
+        
+        /* 调整维度面板 */
+        .adjust-panel {
+            background: rgba(255,255,255,0.9);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(102,126,234,0.2);
+        }
+        .adjust-title {
+            font-size: 1rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .adjust-dimensions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .adjust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .adjust-item label {
+            font-size: 0.85rem;
+            color: #4a5568;
+            width: 60px;
+        }
+        .adjust-slider {
+            flex: 1;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(102,126,234,0.2);
+            border-radius: 3px;
+            outline: none;
+        }
+        .adjust-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(102,126,234,0.4);
+        }
+        .adjust-value {
+            width: 35px;
+            text-align: right;
+            font-size: 0.85rem;
+            color: #764ba2;
+            font-weight: 600;
+        }
+        .adjust-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        /* ===== Phase 3: 结果页增强 ===== */
+        
+        /* 个性化推荐理由 */
+        .recommendation {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .recommendation-title {
+            font-size: 0.9rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .recommendation-text {
+            font-size: 0.95rem;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        /* 城市切换器 */
+        .city-switcher {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .city-switcher::-webkit-scrollbar {
+            height: 4px;
+        }
+        .city-switcher::-webkit-scrollbar-thumb {
+            background: rgba(102,126,234,0.3);
+            border-radius: 2px;
+        }
+        .city-tab {
+            flex-shrink: 0;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.7);
+            border: 2px solid transparent;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .city-tab:hover {
+            background: rgba(255,255,255,0.95);
+            transform: translateY(-2px);
+        }
+        .city-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+        }
+        .city-tab .match-score {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-left: 4px;
+        }
+        
+        /* 维度对比条 */
+        .dimension-comparison {
+            margin-top: 25px;
+        }
+        .dimension-comparison h4 {
+            font-size: 1rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .dimension-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+        .dimension-label {
+            width: 70px;
+            color: #718096;
+            text-align: right;
+            margin-right: 10px;
+        }
+        .dimension-track {
+            flex: 1;
+            height: 8px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        .dimension-fill {
+            height: 100%;
+            border-radius: 4px;
+            position: relative;
+            transition: width 1s ease;
+        }
+        .dimension-fill.user {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        .dimension-fill.city {
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+            margin-top: 2px;
+            height: 6px;
+        }
+        .dimension-value {
+            width: 35px;
+            margin-left: 8px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        /* 结果页 - 毛玻璃卡片 */
+        .result-page {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 35px;
+            margin-top: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+        .result-title {
+            text-align: center;
+            font-size: 1.6rem;
+            color: #764ba2;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .best-match {
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(118,75,162,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .best-match::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .best-match-name {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        .best-match-province {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        .chart-container {
+            max-width: 420px;
+            margin: 35px auto;
+            padding: 20px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .other-cities {
+            margin-top: 35px;
+        }
+        .other-cities h3 {
+            margin-bottom: 20px;
+            color: #2d3748;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .city-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .restart-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .home-title { font-size: 1.8rem; }
+            .container { padding: 15px; }
+            .quiz-page, .result-page { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <!-- 首页 -->
+        <div class="page home-page active" id="homePage">
+            <div class="home-icon">🏙️</div>
+            <h1 class="home-title">测测你适合哪座城市</h1>
+            <div class="city-silhouette"></div>
+            <p class="home-subtitle">
+                2026新版 · 基于10个维度科学分析<br>
+                从 <strong>98</strong> 座城市中找到最适合你的灵魂栖息地
+            </p>
+            <div class="feature-tags">
+                <span class="feature-tag">🕐 生活节奏</span>
+                <span class="feature-tag">🍜 美食文化</span>
+                <span class="feature-tag">🏛️ 历史底蕴</span>
+                <span class="feature-tag">🌿 自然环境</span>
+            </div>
+            <button class="start-btn" id="startBtn" onclick="startQuiz()">
+                <span id="btnText">开始测试</span>
+            </button>
+        </div>
+        
+        <!-- 答题页 -->
+        <div class="page quiz-page" id="quizPage">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="question-container">
+                <div class="question-slide" id="questionSlide">
+                    <div class="question-category" id="questionCategory">
+                        <span class="category-icon" id="categoryIcon">🕐</span>
+                        <span class="category-text" id="categoryText">生活节奏</span>
+                    </div>
+                    <div class="question-num" id="questionNum">问题 1/50</div>
+                    <div class="question-text" id="questionText">加载中...</div>
+                    <div class="options" id="options"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结果页 -->
+        <div class="page result-page" id="resultPage">
+            <div class="result-title">🎉 你的灵魂城市是</div>
+            
+            <!-- 城市切换器 -->
+            <div class="city-switcher" id="citySwitcher"></div>
+            
+            <div class="best-match" id="bestMatchCard">
+                <div class="best-match-name" id="bestCityName">-</div>
+                <div class="best-match-province" id="bestCityProvince">-</div>
+                <div class="city-tags" id="bestCityTags"></div>
+                <div class="city-desc" id="bestCityDesc"></div>
+            </div>
+            
+            <!-- 个性化推荐理由 -->
+            <div class="recommendation" id="recommendationBox" style="display: none;">
+                <div class="recommendation-title">💡 为什么推荐这座城市</div>
+                <div class="recommendation-text" id="recommendationText"></div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+            
+            <!-- 维度对比 -->
+            <div class="dimension-comparison" id="dimensionComparison">
+                <h4>📊 维度匹配详情</h4>
+                <div id="dimensionBars"></div>
+            </div>
+            
+            <!-- 操作按钮组 -->
+            <div style="display: flex; gap: 12px; margin-top: 20px;">
+                <button class="restart-btn" onclick="restartQuiz()" style="flex: 1;">🔄 再测一次</button>
+                <button class="restart-btn" onclick="showShareModal()" style="flex: 1; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">📤 分享结果</button>
+            </div>
+            
+            <!-- 收藏列表 -->
+            <div class="favorites-section" id="favoritesSection" style="display: none;">
+                <div class="favorites-title">⭐ 我的收藏</div>
+                <div class="favorites-list" id="favoritesList"></div>
+            </div>
+            
+            <!-- 调整维度面板 -->
+            <div class="adjust-panel" id="adjustPanel" style="display: none;">
+                <div class="adjust-title">🎛️ 调整维度重新匹配</div>
+                <div class="adjust-dimensions" id="adjustDimensions"></div>
+                <div class="adjust-actions">
+                    <button class="restart-btn" onclick="recalculateWithAdjustments()" style="flex: 1; padding: 10px; font-size: 0.95rem;">🔄 重新计算</button>
+                    <button class="restart-btn" onclick="toggleAdjustPanel()" style="flex: 1; padding: 10px; font-size: 0.95rem; background: #718096;">✕ 收起</button>
+                </div>
+            </div>
+            <button class="restart-btn" onclick="toggleAdjustPanel()" id="showAdjustBtn" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">🎛️ 调整维度</button>
+        </div>
+    </div>
+    
+    <!-- 分享弹窗 -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-card">
+            <button class="share-close" onclick="closeShareModal()">✕</button>
+            <div class="share-card-canvas" id="shareCardCanvas">
+                <div class="share-card-city" id="shareCityName">成都</div>
+                <div class="share-card-match" id="shareCityMatch">匹配度 92%</div>
+                <div class="share-card-tags" id="shareCityTags">
+                    <span class="share-card-tag">躺平型</span>
+                    <span class="share-card-tag">社交型</span>
+                </div>
+                <div class="share-card-qr">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem;">📱</div>
+                        <div style="font-size: 0.7rem; margin-top: 5px;">扫码测测<br>你的城市</div>
+                    </div>
+                </div>
+            </div>
+            <div class="share-buttons">
+                <button class="share-btn primary" onclick="downloadShareCard()">💾 保存图片</button>
+                <button class="share-btn secondary" onclick="copyShareText()">📋 复制文字</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== 数据变量 =====
+        let questions = [];
+        let cities = [];
+        let currentQuestion = 0;
+        let userScores = {
+            pace: 50, food: 50, history: 50, tech: 50, nature: 50,
+            nightlife: 50, shopping: 50, climate: 50, housing: 50, greenery: 50
+        };
+        let radarChart = null;
+        
+        // ===== 页面切换 =====
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+        
+        // ===== 加载数据 =====
+        async function loadData() {
+            try {
+                const [qRes, cRes] = await Promise.all([
+                    fetch('data/questions.json'),
+                    fetch('data/cities.json')
+                ]);
+                questions = await qRes.json();
+                cities = await cRes.json();
+                console.log(`✅ 加载完成: ${questions.length}题, ${cities.length}城`);
+            } catch (err) {
+                console.error('加载数据失败:', err);
+                alert('数据加载失败，请刷新重试');
+            }
+        }
+        
+        // ===== 开始测试 =====
+        async function startQuiz() {
+            const btn = document.getElementById('startBtn');
+            const btnText = document.getElementById('btnText');
+            
+            // 显示加载状态
+            btn.disabled = true;
+            btnText.innerHTML = '<span class="loading"></span> 加载中...';
+            
+            if (questions.length === 0) {
+                await loadData();
+            }
+            
+            currentQuestion = 0;
+            userScores = {
+                pace: 50, food: 50, history: 50, tech: 50, nature: 50,
+                nightlife: 50, shopping: 50, climate: 50, housing: 50, greenery: 50
+            };
+            
+            // 恢复按钮状态
+            btn.disabled = false;
+            btnText.textContent = '开始测试';
+            
+            showPage('quizPage');
+            showQuestion(0);
+        }
+        
+        // ===== 题目分类映射 =====
+        const categoryMap = {
+            'pace': { icon: '🕐', text: '生活节奏' },
+            'food': { icon: '🍜', text: '美食文化' },
+            'history': { icon: '🏛️', text: '历史底蕴' },
+            'tech': { icon: '💻', text: '科技创新' },
+            'nature': { icon: '🌿', text: '自然环境' },
+            'nightlife': { icon: '🌙', text: '夜生活' },
+            'shopping': { icon: '🛍️', text: '购物消费' },
+            'climate': { icon: '🌤️', text: '气候偏好' },
+            'housing': { icon: '🏠', text: '居住成本' },
+            'greenery': { icon: '🌳', text: '城市绿化' }
+        };
+        
+        // ===== 获取题目分类 =====
+        function getQuestionCategory(question) {
+            // 根据题目内容或选项权重判断分类
+            if (question.options && question.options[0] && question.options[0].weight) {
+                const weights = question.options[0].weight;
+                const dims = Object.keys(weights);
+                // 找到权重最大的维度
+                let maxDim = dims[0];
+                let maxWeight = Math.abs(weights[maxDim]);
+                dims.forEach(dim => {
+                    if (Math.abs(weights[dim]) > maxWeight) {
+                        maxWeight = Math.abs(weights[dim]);
+                        maxDim = dim;
+                    }
+                });
+                return categoryMap[maxDim] || { icon: '📋', text: '综合' };
+            }
+            return { icon: '📋', text: '综合' };
+        }
+        
+        // ===== 显示题目 =====
+        function showQuestion(index, direction = 'next') {
+            const q = questions[index];
+            const progress = ((index + 1) / questions.length * 100).toFixed(0);
+            const category = getQuestionCategory(q);
+            
+            // 更新分类图标
+            document.getElementById('categoryIcon').textContent = category.icon;
+            document.getElementById('categoryText').textContent = category.text;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('questionNum').textContent = `问题 ${index + 1}/${questions.length}`;
+            document.getElementById('questionText').textContent = q.question;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt.text;
+                btn.onmousedown = (e) => createRipple(e, btn);
+                btn.onclick = () => selectOption(i);
+                optionsDiv.appendChild(btn);
+            });
+            
+            // 添加进入动画
+            const slide = document.getElementById('questionSlide');
+            slide.classList.remove('slide-out-left', 'slide-in-right');
+            slide.classList.add('slide-in-right');
+            setTimeout(() => {
+                slide.classList.remove('slide-in-right');
+            }, 400);
+        }
+        
+        // ===== 涟漪效果 =====
+        function createRipple(event, button) {
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple';
+            
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+            ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+            
+            button.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        }
+        
+        // ===== 选择答案 =====
+        function selectOption(optionIndex) {
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            // 添加选中动画
+            buttons[optionIndex].classList.add('selected');
+            
+            // 禁用其他按钮
+            buttons.forEach((btn, i) => {
+                if (i !== optionIndex) {
+                    btn.style.opacity = '0.5';
+                    btn.disabled = true;
+                }
+            });
+            
+            // 延迟后跳转（让用户看到选中效果）
+            setTimeout(() => {
+                const q = questions[currentQuestion];
+                const weights = q.options[optionIndex].weight;
+                
+                // 应用权重到各维度
+                for (let dim in weights) {
+                    if (userScores.hasOwnProperty(dim)) {
+                        userScores[dim] += weights[dim];
+                        // 限制在 0-100 范围内
+                        userScores[dim] = Math.max(0, Math.min(100, userScores[dim]));
+                    }
+                }
+                
+                // 下一题或显示结果
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    // 添加滑出动画
+                    const slide = document.getElementById('questionSlide');
+                    slide.classList.add('slide-out-left');
+                    
+                    setTimeout(() => {
+                        showQuestion(currentQuestion, 'next');
+                    }, 300);
+                } else {
+                    calculateResult();
+                }
+            }, 300);
+        }
+        
+        // ===== 计算结果 =====
+        function calculateResult() {
+            // 计算每个城市的匹配度（欧氏距离的倒数）
+            const results = cities.map(city => {
+                let sumSquaredDiff = 0;
+                const dimensions = ['pace', 'food', 'history', 'tech', 'nature', 'nightlife', 'shopping', 'climate', 'housing', 'greenery'];
+                
+                dimensions.forEach(dim => {
+                    const diff = userScores[dim] - city.scores[dim];
+                    sumSquaredDiff += diff * diff;
+                });
+                
+                const distance = Math.sqrt(sumSquaredDiff);
+                const matchScore = 100 - (distance / Math.sqrt(10 * 10000) * 100); // 归一化到0-100
+                
+                return {
+                    ...city,
+                    matchScore: Math.max(0, Math.round(matchScore))
+                };
+            });
+            
+            // 按匹配度排序
+            results.sort((a, b) => b.matchScore - a.matchScore);
+            
+            // 显示结果
+            displayResult(results);
+            showPage('resultPage');
+        }
+        
+        // 存储当前结果供切换使用
+        let currentResults = [];
+        
+        // ===== 生成个性化推荐理由 =====
+        function generateRecommendation(city) {
+            const dimensions = [
+                { key: 'pace', name: '生活节奏', high: '快节奏', low: '慢节奏' },
+                { key: 'food', name: '美食文化', high: '美食', low: '简单饮食' },
+                { key: 'history', name: '历史底蕴', high: '历史', low: '现代' },
+                { key: 'tech', name: '科技创新', high: '科技', low: '传统' },
+                { key: 'nature', name: '自然环境', high: '自然', low: '都市' },
+                { key: 'nightlife', name: '夜生活', high: '夜生活', low: '安静' },
+                { key: 'shopping', name: '购物消费', high: '购物', low: '节俭' },
+                { key: 'climate', name: '气候', high: '温暖', low: '凉爽' },
+                { key: 'housing', name: '居住成本', high: '高房价', low: '低房价' },
+                { key: 'greenery', name: '绿化', high: '绿化好', low: '城市化' }
+            ];
+            
+            // 找出匹配度最高的3个维度
+            const matches = dimensions.map(d => ({
+                ...d,
+                diff: Math.abs(userScores[d.key] - city.scores[d.key])
+            })).sort((a, b) => a.diff - b.diff).slice(0, 3);
+            
+            const reasons = matches.map(m => {
+                const userPrefer = userScores[m.key] > 50 ? m.high : m.low;
+                const cityFeature = city.scores[m.key] > 50 ? m.high : m.low;
+                return `${m.name}方面，你偏爱${userPrefer}，而${city.name}正是${cityFeature}的代表`;
+            });
+            
+            return `根据你的答题分析，${reasons.join('；')}。这座城市与你的人生追求高度契合，${city.tags.join('、')}的特质将让你的生活更加丰富多彩。`;
+        }
+        
+        // ===== 显示结果 =====
+        function displayResult(results, selectedIndex = 0) {
+            currentResults = results;
+            currentCityIndex = selectedIndex;
+            const city = results[selectedIndex];
+            
+            // 更新城市信息
+            document.getElementById('bestCityName').textContent = city.name;
+            document.getElementById('bestCityProvince').textContent = `${city.province} · 匹配度 ${city.matchScore}%`;
+            
+            // 显示标签
+            const tagsDiv = document.getElementById('bestCityTags');
+            tagsDiv.innerHTML = city.tags.map(tag => `<span class="city-tag">${tag}</span>`).join('');
+            
+            // 显示描述
+            document.getElementById('bestCityDesc').textContent = city.description;
+            
+            // 添加收藏按钮（如果不存在）
+            const bestMatchCard = document.getElementById('bestMatchCard');
+            if (!document.getElementById('favoriteBtn')) {
+                const favBtn = document.createElement('button');
+                favBtn.id = 'favoriteBtn';
+                favBtn.className = 'favorite-btn';
+                favBtn.onclick = toggleFavorite;
+                bestMatchCard.appendChild(favBtn);
+            }
+            updateFavoriteButton();
+            
+            // 生成并显示推荐理由
+            const recBox = document.getElementById('recommendationBox');
+            const recText = document.getElementById('recommendationText');
+            recText.textContent = generateRecommendation(city);
+            recBox.style.display = 'block';
+            
+            // 绘制雷达图
+            drawRadarChart(city);
+            
+            // 显示维度对比
+            displayDimensionComparison(city);
+            
+            // 创建城市切换器
+            createCitySwitcher(results, selectedIndex);
+            
+            // 渲染收藏列表
+            renderFavorites();
+        }
+        
+        // ===== 创建城市切换器 =====
+        function createCitySwitcher(results, activeIndex) {
+            const switcher = document.getElementById('citySwitcher');
+            switcher.innerHTML = '';
+            
+            results.slice(0, 8).forEach((city, index) => {
+                const tab = document.createElement('div');
+                tab.className = 'city-tab' + (index === activeIndex ? ' active' : '');
+                tab.innerHTML = `${city.name}<span class="match-score">${city.matchScore}%</span>`;
+                tab.onclick = () => {
+                    displayResult(results, index);
+                };
+                switcher.appendChild(tab);
+            });
+        }
+        
+        // ===== 显示维度对比 =====
+        function displayDimensionComparison(city) {
+            const container = document.getElementById('dimensionBars');
+            container.innerHTML = '';
+            
+            const dimensions = [
+                { key: 'pace', name: '节奏', icon: '🕐' },
+                { key: 'food', name: '美食', icon: '🍜' },
+                { key: 'history', name: '历史', icon: '🏛️' },
+                { key: 'tech', name: '科技', icon: '💻' },
+                { key: 'nature', name: '自然', icon: '🌿' },
+                { key: 'nightlife', name: '夜生活', icon: '🌙' },
+                { key: 'shopping', name: '购物', icon: '🛍️' },
+                { key: 'climate', name: '气候', icon: '🌤️' },
+                { key: 'housing', name: '房价', icon: '🏠' },
+                { key: 'greenery', name: '绿化', icon: '🌳' }
+            ];
+            
+            dimensions.forEach((dim, index) => {
+                const userScore = userScores[dim.key];
+                const cityScore = city.scores[dim.key];
+                const diff = Math.abs(userScore - cityScore);
+                const matchColor = diff < 20 ? '#48bb78' : diff < 40 ? '#ed8936' : '#fc8181';
+                
+                const bar = document.createElement('div');
+                bar.className = 'dimension-bar';
+                bar.style.animationDelay = `${index * 0.05}s`;
+                bar.innerHTML = `
+                    <span class="dimension-label">${dim.icon} ${dim.name}</span>
+                    <div class="dimension-track">
+                        <div class="dimension-fill user" style="width: ${userScore}%;"></div>
+                        <div class="dimension-fill city" style="width: ${cityScore}%;"></div>
+                    </div>
+                    <span class="dimension-value" style="color: ${matchColor};">${Math.round(100 - diff)}%</span>
+                `;
+                container.appendChild(bar);
+            });
+        }
+        
+        // ===== 绘制雷达图（带动画） =====
+        function drawRadarChart(city) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            
+            if (radarChart) {
+                radarChart.destroy();
+            }
+            
+            // 初始数据（从0开始）
+            const initialData = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+            const userData = [
+                userScores.pace, userScores.food, userScores.history, 
+                userScores.tech, userScores.nature, userScores.nightlife,
+                userScores.shopping, userScores.climate, userScores.housing, userScores.greenery
+            ];
+            const cityData = [
+                city.scores.pace, city.scores.food, city.scores.history,
+                city.scores.tech, city.scores.nature, city.scores.nightlife,
+                city.scores.shopping, city.scores.climate, city.scores.housing, city.scores.greenery
+            ];
+            
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['生活节奏', '美食', '历史', '科技', '自然', '夜生活', '购物', '气候', '房价', '绿化'],
+                    datasets: [{
+                        label: '你的偏好',
+                        data: initialData,
+                        backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                        borderColor: '#667eea',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#667eea',
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }, {
+                        label: city.name,
+                        data: initialData,
+                        backgroundColor: 'rgba(118, 75, 162, 0.2)',
+                        borderColor: '#764ba2',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#764ba2',
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    },
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20,
+                                display: false
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 12,
+                                    family: "'Noto Sans SC', sans-serif"
+                                },
+                                color: '#4a5568'
+                            },
+                            grid: {
+                                color: 'rgba(0,0,0,0.05)'
+                            },
+                            angleLines: {
+                                color: 'rgba(0,0,0,0.05)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Noto Sans SC', sans-serif"
+                                },
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 动画更新数据 - 从0增长到实际值
+            setTimeout(() => {
+                radarChart.data.datasets[0].data = userData;
+                radarChart.data.datasets[1].data = cityData;
+                radarChart.update('active');
+            }, 100);
+        }
+        
+        // ===== 重新开始 =====
+        function restartQuiz() {
+            currentQuestion = 0;
+            userScores = {
+                pace: 50, food: 50, history: 50, tech: 50, nature: 50,
+                nightlife: 50, shopping: 50, climate: 50, housing: 50, greenery: 50
+            };
+            if (radarChart) {
+                radarChart.destroy();
+                radarChart = null;
+            }
+            showPage('homePage');
+        }
+        
+        // ===== Phase 4: 分享功能 =====
+        
+        // 显示分享弹窗
+        function showShareModal() {
+            const modal = document.getElementById('shareModal');
+            const city = currentResults[currentCityIndex || 0];
+            
+            document.getElementById('shareCityName').textContent = city.name;
+            document.getElementById('shareCityMatch').textContent = `匹配度 ${city.matchScore}%`;
+            document.getElementById('shareCityTags').innerHTML = city.tags.map(tag => 
+                `<span class="share-card-tag">${tag}</span>`
+            ).join('');
+            
+            modal.classList.add('active');
+        }
+        
+        // 关闭分享弹窗
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+        
+        // 下载分享卡片
+        function downloadShareCard() {
+            const canvas = document.getElementById('shareCardCanvas');
+            
+            // 使用 html2canvas 或类似库，这里使用简单方案
+            alert('📱 截图保存方法：\n\n1. 按 F12 打开开发者工具\n2. 按 Ctrl+Shift+P (Mac: Cmd+Shift+P)\n3. 输入 "screenshot" 选择 "Capture node screenshot"\n\n或使用系统截图工具截取卡片区域');
+        }
+        
+        // 复制分享文字
+        function copyShareText() {
+            const city = currentResults[currentCityIndex || 0];
+            const text = `【测测你适合哪座城市】\n\n我的灵魂城市是：${city.name}\n匹配度：${city.matchScore}%\n\n城市标签：${city.tags.join('、')}\n\n${city.description.slice(0, 100)}...\n\n快来测测你的城市：http://localhost:8888`;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('✅ 分享文字已复制到剪贴板！');
+                });
+            } else {
+                alert(text);
+            }
+        }
+        
+        // ===== Phase 4: 收藏功能 =====
+        
+        let favorites = JSON.parse(localStorage.getItem('cityFavorites') || '[]');
+        let currentCityIndex = 0;
+        
+        // 切换收藏状态
+        function toggleFavorite() {
+            const city = currentResults[currentCityIndex];
+            const index = favorites.findIndex(f => f.name === city.name);
+            
+            if (index === -1) {
+                favorites.push({
+                    name: city.name,
+                    province: city.province,
+                    matchScore: city.matchScore,
+                    tags: city.tags,
+                    timestamp: Date.now()
+                });
+                alert('⭐ 已收藏到"我的收藏"');
+            } else {
+                favorites.splice(index, 1);
+                alert('💔 已取消收藏');
+            }
+            
+            localStorage.setItem('cityFavorites', JSON.stringify(favorites));
+            updateFavoriteButton();
+            renderFavorites();
+        }
+        
+        // 更新收藏按钮状态
+        function updateFavoriteButton() {
+            const btn = document.getElementById('favoriteBtn');
+            if (!btn) return;
+            
+            const city = currentResults[currentCityIndex];
+            const isFav = favorites.some(f => f.name === city.name);
+            btn.classList.toggle('active', isFav);
+            btn.innerHTML = isFav ? '❤️' : '🤍';
+        }
+        
+        // 渲染收藏列表
+        function renderFavorites() {
+            const section = document.getElementById('favoritesSection');
+            const list = document.getElementById('favoritesList');
+            
+            if (favorites.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+            
+            section.style.display = 'block';
+            list.innerHTML = favorites.map(fav => `
+                <div class="favorite-item" onclick="loadFavorite('${fav.name}')">
+                    <div>
+                        <div class="favorite-item-name">${fav.name}</div>
+                        <div style="font-size: 0.8rem; color: #999;">${fav.province} · ${fav.tags.slice(0, 2).join('、')}</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span class="favorite-item-match">${fav.matchScore}%</span>
+                        <button class="favorite-delete" onclick="event.stopPropagation(); deleteFavorite('${fav.name}')">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 加载收藏的城市
+        function loadFavorite(cityName) {
+            const city = cities.find(c => c.name === cityName);
+            if (city) {
+                displayResult([city, ...currentResults.filter(c => c.name !== cityName)], 0);
+            }
+        }
+        
+        // 删除收藏
+        function deleteFavorite(cityName) {
+            favorites = favorites.filter(f => f.name !== cityName);
+            localStorage.setItem('cityFavorites', JSON.stringify(favorites));
+            renderFavorites();
+        }
+        
+        // ===== Phase 4: 调整维度功能 =====
+        
+        function toggleAdjustPanel() {
+            const panel = document.getElementById('adjustPanel');
+            const btn = document.getElementById('showAdjustBtn');
+            
+            if (panel.style.display === 'none') {
+                panel.style.display = 'block';
+                btn.style.display = 'none';
+                renderAdjustSliders();
+            } else {
+                panel.style.display = 'none';
+                btn.style.display = 'block';
+            }
+        }
+        
+        function renderAdjustSliders() {
+            const container = document.getElementById('adjustDimensions');
+            const dimensions = [
+                { key: 'pace', name: '节奏', icon: '🕐' },
+                { key: 'food', name: '美食', icon: '🍜' },
+                { key: 'history', name: '历史', icon: '🏛️' },
+                { key: 'tech', name: '科技', icon: '💻' },
+                { key: 'nature', name: '自然', icon: '🌿' },
+                { key: 'nightlife', name: '夜生活', icon: '🌙' },
+                { key: 'shopping', name: '购物', icon: '🛍️' },
+                { key: 'climate', name: '气候', icon: '🌤️' },
+                { key: 'housing', name: '房价', icon: '🏠' },
+                { key: 'greenery', name: '绿化', icon: '🌳' }
+            ];
+            
+            container.innerHTML = dimensions.map(dim => `
+                <div class="adjust-item">
+                    <label>${dim.icon} ${dim.name}</label>
+                    <input type="range" class="adjust-slider" id="adjust-${dim.key}" 
+                           min="0" max="100" value="${userScores[dim.key]}"
+                           oninput="updateAdjustValue('${dim.key}')">
+                    <span class="adjust-value" id="adjust-value-${dim.key}">${userScores[dim.key]}</span>
+                </div>
+            `).join('');
+        }
+        
+        function updateAdjustValue(key) {
+            const value = document.getElementById(`adjust-${key}`).value;
+            document.getElementById(`adjust-value-${key}`).textContent = value;
+        }
+        
+        function recalculateWithAdjustments() {
+            const dimensions = ['pace', 'food', 'history', 'tech', 'nature', 'nightlife', 'shopping', 'climate', 'housing', 'greenery'];
+            
+            dimensions.forEach(key => {
+                const slider = document.getElementById(`adjust-${key}`);
+                if (slider) {
+                    userScores[key] = parseInt(slider.value);
+                }
+            });
+            
+            calculateResult();
+            toggleAdjustPanel();
+        }
+        
+        // ===== 生成粒子背景 =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 25;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                particle.style.opacity = 0.3 + Math.random() * 0.4;
+                particle.style.width = (2 + Math.random() * 4) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+        
+        // ===== 初始化 =====
+        createParticles();
+        loadData();
+    </script>
+</body>
+</html>

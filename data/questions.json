@@ -1,0 +1,552 @@
+[
+  {
+    "id": 1,
+    "category": "🕐 生活节奏",
+    "question": "你更喜欢哪种生活节奏？",
+    "options": [
+      { "text": "快节奏，追求高效与忙碌", "weights": { "pace": 30 } },
+      { "text": "慢节奏，享受悠闲时光", "weights": { "pace": -30 } },
+      { "text": "适中节奏，张弛有度", "weights": { "pace": 0 } },
+      { "text": "根据心情切换，随心而动", "weights": { "pace": 5 } }
+    ]
+  },
+  {
+    "id": 2,
+    "category": "🕐 生活节奏",
+    "question": "周末你最理想的安排是？",
+    "options": [
+      { "text": "参加各种活动，充实每一刻", "weights": { "pace": 25, "nightlife": 10 } },
+      { "text": "适度安排，有活动也有休息", "weights": { "pace": 0 } },
+      { "text": "在家休息，偶尔出门", "weights": { "pace": -20 } },
+      { "text": "完全放空，什么都不做", "weights": { "pace": -30, "nature": 10 } }
+    ]
+  },
+  {
+    "id": 3,
+    "category": "🕐 生活节奏",
+    "question": "你对城市通勤的接受程度？",
+    "options": [
+      { "text": "无所谓，只要机会好就行", "weights": { "pace": 20, "tech": 10 } },
+      { "text": "可以接受1小时内", "weights": { "pace": 5 } },
+      { "text": "希望30分钟内搞定", "weights": { "pace": -10 } },
+      { "text": "最好步行或骑车上班", "weights": { "pace": -25, "greenery": 10 } }
+    ]
+  },
+  {
+    "id": 4,
+    "category": "🕐 生活节奏",
+    "question": "你觉得一座好城市应该有什么感觉？",
+    "options": [
+      { "text": "充满活力，永远有新鲜事", "weights": { "pace": 20, "nightlife": 15 } },
+      { "text": "有烟火气，生活有滋有味", "weights": { "pace": -5, "food": 15 } },
+      { "text": "宁静安逸，心态平和", "weights": { "pace": -25 } },
+      { "text": "高效便捷，一切井井有条", "weights": { "pace": 15, "tech": 15 } }
+    ]
+  },
+  {
+    "id": 5,
+    "category": "🕐 生活节奏",
+    "question": "你对加班的态度是？",
+    "options": [
+      { "text": "能接受，事业第一", "weights": { "pace": 25, "housing": -10 } },
+      { "text": "偶尔可以，但要有补偿", "weights": { "pace": 5 } },
+      { "text": "尽量避免，生活更重要", "weights": { "pace": -15 } },
+      { "text": "坚决不加班，时间是我的", "weights": { "pace": -30 } }
+    ]
+  },
+  {
+    "id": 6,
+    "category": "🍜 美食偏好",
+    "question": "你最喜欢哪种饮食风格？",
+    "options": [
+      { "text": "麻辣鲜香，吃得过瘾", "weights": { "food": 30 } },
+      { "text": "清淡精致，注重食材本味", "weights": { "food": -15 } },
+      { "text": "丰盛多样，什么都想尝", "weights": { "food": 20 } },
+      { "text": "国际化，西餐日料都爱", "weights": { "food": 5, "tech": 10 } }
+    ]
+  },
+  {
+    "id": 7,
+    "category": "🍜 美食偏好",
+    "question": "你对街头小吃的态度？",
+    "options": [
+      { "text": "是灵魂！必须经常去吃", "weights": { "food": 30, "history": 5 } },
+      { "text": "偶尔吃吃，换换口味", "weights": { "food": 10 } },
+      { "text": "不太感兴趣，更喜欢餐厅", "weights": { "food": -10 } },
+      { "text": "讲究卫生，一般不吃路边摊", "weights": { "food": -20 } }
+    ]
+  },
+  {
+    "id": 8,
+    "category": "🍜 美食偏好",
+    "question": "你理想中的早餐是？",
+    "options": [
+      { "text": "丰盛热闹，豆浆油条包子一起上", "weights": { "food": 25 } },
+      { "text": "简单快手，面包咖啡搞定", "weights": { "pace": 10, "tech": 5 } },
+      { "text": "精致讲究，早茶或地道小吃", "weights": { "food": 20, "history": 10 } },
+      { "text": "随便吃或不吃，省时间", "weights": { "pace": 15 } }
+    ]
+  },
+  {
+    "id": 9,
+    "category": "🍜 美食偏好",
+    "question": "对于地方特色美食，你的态度是？",
+    "options": [
+      { "text": "这是了解一座城市最好的方式", "weights": { "food": 30, "history": 10 } },
+      { "text": "喜欢尝鲜但不执着", "weights": { "food": 10 } },
+      { "text": "还好，美食不是选城市的核心因素", "weights": { "food": -10 } },
+      { "text": "不太在意，吃饱就行", "weights": { "food": -25 } }
+    ]
+  },
+  {
+    "id": 10,
+    "category": "🍜 美食偏好",
+    "question": "你能接受多辣的食物？",
+    "options": [
+      { "text": "越辣越好，无辣不欢", "weights": { "food": 25 } },
+      { "text": "中等辣，微辣才舒服", "weights": { "food": 10 } },
+      { "text": "只接受微辣", "weights": { "food": -5 } },
+      { "text": "完全不能吃辣", "weights": { "food": -20 } }
+    ]
+  },
+  {
+    "id": 11,
+    "category": "🏛️ 文化历史",
+    "question": "你对历史古迹的兴趣程度？",
+    "options": [
+      { "text": "非常感兴趣，每个古迹都想逛", "weights": { "history": 30 } },
+      { "text": "有兴趣，但不是必须", "weights": { "history": 10 } },
+      { "text": "偶尔去逛逛，打打卡", "weights": { "history": -5 } },
+      { "text": "不太感兴趣，更喜欢现代空间", "weights": { "history": -25 } }
+    ]
+  },
+  {
+    "id": 12,
+    "category": "🏛️ 文化历史",
+    "question": "选择城市时，历史底蕴的重要性？",
+    "options": [
+      { "text": "非常重要，历史越厚重越好", "weights": { "history": 30 } },
+      { "text": "比较重要，有历史感更好", "weights": { "history": 15 } },
+      { "text": "一般，有当然好，没有也无所谓", "weights": { "history": -5 } },
+      { "text": "不重要，现代感更吸引我", "weights": { "history": -20 } }
+    ]
+  },
+  {
+    "id": 13,
+    "category": "🏛️ 文化历史",
+    "question": "你对博物馆、纪念馆的态度？",
+    "options": [
+      { "text": "最爱去的地方之一", "weights": { "history": 30 } },
+      { "text": "偶尔去，拓展见识", "weights": { "history": 10 } },
+      { "text": "除非特别有名，一般不去", "weights": { "history": -10 } },
+      { "text": "不太感兴趣，太枯燥了", "weights": { "history": -25 } }
+    ]
+  },
+  {
+    "id": 14,
+    "category": "🏛️ 文化历史",
+    "question": "你最向往哪类文化体验？",
+    "options": [
+      { "text": "深厚传统文化，古城古村探访", "weights": { "history": 30 } },
+      { "text": "现代都市文化，展览音乐剧", "weights": { "history": -10, "nightlife": 15 } },
+      { "text": "少数民族文化，多元民俗体验", "weights": { "history": 15, "nature": 10 } },
+      { "text": "前沿科技文化，创新创业氛围", "weights": { "history": -20, "tech": 25 } }
+    ]
+  },
+  {
+    "id": 15,
+    "category": "🏛️ 文化历史",
+    "question": "如果城市有老城区，你会？",
+    "options": [
+      { "text": "频繁去逛，感受历史气息", "weights": { "history": 25 } },
+      { "text": "偶尔去，换换心情", "weights": { "history": 5 } },
+      { "text": "偶尔打卡，不会常去", "weights": { "history": -5 } },
+      { "text": "不太会去，更喜欢新区", "weights": { "history": -20 } }
+    ]
+  },
+  {
+    "id": 16,
+    "category": "🛍️ 购物偏好",
+    "question": "你对购物的热情程度？",
+    "options": [
+      { "text": "非常热爱，购物是生活乐趣", "weights": { "shopping": 30 } },
+      { "text": "适度购物，按需消费", "weights": { "shopping": 0 } },
+      { "text": "不太热衷，有需要才买", "weights": { "shopping": -20 } },
+      { "text": "极简主义，尽量少买", "weights": { "shopping": -30 } }
+    ]
+  },
+  {
+    "id": 17,
+    "category": "🛍️ 购物偏好",
+    "question": "你对奢侈品或高档商场的态度？",
+    "options": [
+      { "text": "很感兴趣，偶尔奢侈一下", "weights": { "shopping": 25 } },
+      { "text": "逛逛可以，但很少消费", "weights": { "shopping": 5 } },
+      { "text": "没什么兴趣", "weights": { "shopping": -15 } },
+      { "text": "完全不感冒", "weights": { "shopping": -25 } }
+    ]
+  },
+  {
+    "id": 18,
+    "category": "🛍️ 购物偏好",
+    "question": "你的消费方式更倾向于？",
+    "options": [
+      { "text": "线下逛街，享受购物过程", "weights": { "shopping": 20, "nightlife": 10 } },
+      { "text": "线上网购，方便快捷", "weights": { "shopping": 5, "tech": 10 } },
+      { "text": "二手购物，环保且省钱", "weights": { "shopping": -10 } },
+      { "text": "能不买就不买", "weights": { "shopping": -25, "housing": 15 } }
+    ]
+  },
+  {
+    "id": 19,
+    "category": "🛍️ 购物偏好",
+    "question": "城市有大型购物中心对你的吸引力？",
+    "options": [
+      { "text": "非常重要，没商场很难受", "weights": { "shopping": 30 } },
+      { "text": "有的话更好，但不是必须", "weights": { "shopping": 5 } },
+      { "text": "影响不大", "weights": { "shopping": -10 } },
+      { "text": "没有更好，我更喜欢自然", "weights": { "shopping": -25, "nature": 15 } }
+    ]
+  },
+  {
+    "id": 20,
+    "category": "💻 科技偏好",
+    "question": "你对科技行业的兴趣？",
+    "options": [
+      { "text": "非常感兴趣，想在科技圈发展", "weights": { "tech": 30 } },
+      { "text": "有些兴趣，科技生活更方便", "weights": { "tech": 15 } },
+      { "text": "一般，科技只是工具", "weights": { "tech": -5 } },
+      { "text": "不太感兴趣，更重视传统行业", "weights": { "tech": -20 } }
+    ]
+  },
+  {
+    "id": 21,
+    "category": "💻 科技偏好",
+    "question": "你对智慧城市、科技设施的看法？",
+    "options": [
+      { "text": "越智能越好，科技改变生活", "weights": { "tech": 30 } },
+      { "text": "实用就好，锦上添花", "weights": { "tech": 10 } },
+      { "text": "无所谓，不影响生活质量", "weights": { "tech": -5 } },
+      { "text": "有点抵触，更喜欢自然人文", "weights": { "tech": -20 } }
+    ]
+  },
+  {
+    "id": 22,
+    "category": "💻 科技偏好",
+    "question": "你对创业和创新氛围的重视程度？",
+    "options": [
+      { "text": "非常重要，想在创业生态中发展", "weights": { "tech": 30, "pace": 15 } },
+      { "text": "有一定重视，利于职业发展", "weights": { "tech": 15 } },
+      { "text": "有没有无所谓", "weights": { "tech": -5 } },
+      { "text": "不太在意，稳定更重要", "weights": { "tech": -15, "housing": 10 } }
+    ]
+  },
+  {
+    "id": 23,
+    "category": "💻 科技偏好",
+    "question": "你使用智能设备的频率？",
+    "options": [
+      { "text": "大量使用，拥抱科技生活", "weights": { "tech": 25 } },
+      { "text": "日常使用，手机支付够了", "weights": { "tech": 10 } },
+      { "text": "偶尔用用", "weights": { "tech": -5 } },
+      { "text": "更喜欢传统方式", "weights": { "tech": -20 } }
+    ]
+  },
+  {
+    "id": 24,
+    "category": "🌆 城市氛围",
+    "question": "你喜欢哪种城市社交氛围？",
+    "options": [
+      { "text": "热情开放，容易交到朋友", "weights": { "nightlife": 15, "food": 10 } },
+      { "text": "包容多元，接受各种文化", "weights": { "tech": 10, "shopping": 10 } },
+      { "text": "文艺清雅，有思想深度", "weights": { "history": 15 } },
+      { "text": "安静低调，不打扰彼此", "weights": { "pace": -15, "nature": 10 } }
+    ]
+  },
+  {
+    "id": 25,
+    "category": "🌆 城市氛围",
+    "question": "你对城市房租/生活成本的敏感度？",
+    "options": [
+      { "text": "愿意付高价换取好生活", "weights": { "housing": -25, "shopping": 15 } },
+      { "text": "能接受中等偏高的成本", "weights": { "housing": -10 } },
+      { "text": "希望性价比高一些", "weights": { "housing": 15 } },
+      { "text": "越便宜越好，存钱最重要", "weights": { "housing": 30 } }
+    ]
+  },
+  {
+    "id": 26,
+    "category": "🌆 城市氛围",
+    "question": "对于城市国际化程度，你的期望？",
+    "options": [
+      { "text": "越国际化越好，多元文化令人兴奋", "weights": { "tech": 15, "shopping": 15 } },
+      { "text": "有一定国际氛围就好", "weights": { "tech": 5 } },
+      { "text": "无所谓，本土文化更重要", "weights": { "history": 10 } },
+      { "text": "地道本土最好，国际化没什么吸引力", "weights": { "history": 20, "tech": -15 } }
+    ]
+  },
+  {
+    "id": 27,
+    "category": "🌆 城市氛围",
+    "question": "你对城市人口规模的偏好？",
+    "options": [
+      { "text": "越大越好，人多才有活力", "weights": { "pace": 20, "nightlife": 15 } },
+      { "text": "中等城市，繁荣但不拥挤", "weights": { "pace": 5 } },
+      { "text": "小而美，有温度的城市", "weights": { "pace": -20, "greenery": 15 } },
+      { "text": "越小越好，能认识每一条街", "weights": { "pace": -30, "nature": 20 } }
+    ]
+  },
+  {
+    "id": 28,
+    "category": "🌆 城市氛围",
+    "question": "你理想城市的主色调是？",
+    "options": [
+      { "text": "现代银灰，高楼林立的都市感", "weights": { "pace": 20, "tech": 15 } },
+      { "text": "古朴砖红，历史沉淀的温暖感", "weights": { "history": 25 } },
+      { "text": "郁郁葱葱，自然与城市融合", "weights": { "greenery": 25, "nature": 20 } },
+      { "text": "热烈橙红，烟火气十足的市井感", "weights": { "food": 20, "nightlife": 15 } }
+    ]
+  },
+  {
+    "id": 29,
+    "category": "🌙 夜生活",
+    "question": "你对夜生活的热情？",
+    "options": [
+      { "text": "非常喜欢，夜晚才是城市的灵魂", "weights": { "nightlife": 30 } },
+      { "text": "偶尔出去嗨，但不频繁", "weights": { "nightlife": 10 } },
+      { "text": "更喜欢安静的夜晚", "weights": { "nightlife": -15 } },
+      { "text": "不太感兴趣，早睡早起", "weights": { "nightlife": -30 } }
+    ]
+  },
+  {
+    "id": 30,
+    "category": "🌙 夜生活",
+    "question": "你理想的夜晚是？",
+    "options": [
+      { "text": "蹦迪喝酒，放飞自我", "weights": { "nightlife": 30 } },
+      { "text": "夜市美食，与朋友聊天", "weights": { "nightlife": 20, "food": 15 } },
+      { "text": "看书喝茶，安静充电", "weights": { "nightlife": -20 } },
+      { "text": "刷手机追剧，居家享受", "weights": { "nightlife": -25 } }
+    ]
+  },
+  {
+    "id": 31,
+    "category": "🌙 夜生活",
+    "question": "对城市夜景的重视程度？",
+    "options": [
+      { "text": "非常重要，夜景美是加分项", "weights": { "nightlife": 25 } },
+      { "text": "有的话更好", "weights": { "nightlife": 10 } },
+      { "text": "不太在意", "weights": { "nightlife": -10 } },
+      { "text": "完全不在乎，我早睡", "weights": { "nightlife": -25 } }
+    ]
+  },
+  {
+    "id": 32,
+    "category": "🌙 夜生活",
+    "question": "你对24小时便利店的依赖程度？",
+    "options": [
+      { "text": "非常依赖，深夜必需品", "weights": { "nightlife": 20, "pace": 10 } },
+      { "text": "偶尔用一下", "weights": { "nightlife": 5 } },
+      { "text": "基本不用", "weights": { "nightlife": -15 } },
+      { "text": "从来不用，我的作息很规律", "weights": { "nightlife": -25 } }
+    ]
+  },
+  {
+    "id": 33,
+    "category": "🌿 自然环境",
+    "question": "自然环境在你选择城市时有多重要？",
+    "options": [
+      { "text": "最重要的因素之一", "weights": { "nature": 30, "greenery": 15 } },
+      { "text": "比较重要，但非唯一考量", "weights": { "nature": 15 } },
+      { "text": "一般重要", "weights": { "nature": -5 } },
+      { "text": "不重要，城市配套更重要", "weights": { "nature": -25 } }
+    ]
+  },
+  {
+    "id": 34,
+    "category": "🌿 自然环境",
+    "question": "你向往哪种自然景观？",
+    "options": [
+      { "text": "高山雪峰，壮阔天际线", "weights": { "nature": 30, "climate": -10 } },
+      { "text": "海滨沙滩，蓝天白云", "weights": { "nature": 25, "climate": 20 } },
+      { "text": "江南水乡，小桥流水", "weights": { "nature": 15, "history": 15 } },
+      { "text": "城市公园就够了", "weights": { "nature": -15 } }
+    ]
+  },
+  {
+    "id": 35,
+    "category": "🌿 自然环境",
+    "question": "你多久会去一次大自然（登山、徒步等）？",
+    "options": [
+      { "text": "每周，是生活必需品", "weights": { "nature": 30, "greenery": 15 } },
+      { "text": "每月，定期解压", "weights": { "nature": 15 } },
+      { "text": "偶尔，几个月一次", "weights": { "nature": -5 } },
+      { "text": "很少去，城市已经满足我", "weights": { "nature": -25 } }
+    ]
+  },
+  {
+    "id": 36,
+    "category": "🌿 自然环境",
+    "question": "城市周边有山有水对你的吸引力？",
+    "options": [
+      { "text": "非常重要，周末必须能出去玩", "weights": { "nature": 30 } },
+      { "text": "有的话更好，但不是必须", "weights": { "nature": 10 } },
+      { "text": "可有可无", "weights": { "nature": -5 } },
+      { "text": "不在乎，更关心城市本身", "weights": { "nature": -20 } }
+    ]
+  },
+  {
+    "id": 37,
+    "category": "🌳 城市绿化",
+    "question": "你对城市绿化水平的要求？",
+    "options": [
+      { "text": "越绿越好，绿化是城市灵魂", "weights": { "greenery": 30 } },
+      { "text": "有一定绿化就够了", "weights": { "greenery": 10 } },
+      { "text": "有公园就好，不用太多", "weights": { "greenery": -5 } },
+      { "text": "无所谓，绿化不影响我", "weights": { "greenery": -25 } }
+    ]
+  },
+  {
+    "id": 38,
+    "category": "🌳 城市绿化",
+    "question": "你喜欢步行在有行道树的街道上吗？",
+    "options": [
+      { "text": "非常喜欢，是城市品质的体现", "weights": { "greenery": 25 } },
+      { "text": "喜欢，但不是必须", "weights": { "greenery": 10 } },
+      { "text": "无所谓", "weights": { "greenery": -5 } },
+      { "text": "不太注意这些", "weights": { "greenery": -20 } }
+    ]
+  },
+  {
+    "id": 39,
+    "category": "🌳 城市绿化",
+    "question": "空气质量对你选择城市有多大影响？",
+    "options": [
+      { "text": "非常重要，空气差是硬伤", "weights": { "greenery": 25, "nature": 15 } },
+      { "text": "比较重要，好空气加分", "weights": { "greenery": 10 } },
+      { "text": "一般，习惯了就好", "weights": { "greenery": -5 } },
+      { "text": "不太重要，工作机会优先", "weights": { "greenery": -20, "tech": 10 } }
+    ]
+  },
+  {
+    "id": 40,
+    "category": "🌳 城市绿化",
+    "question": "你愿意为绿色宜居城市接受更低收入吗？",
+    "options": [
+      { "text": "愿意，生活质量更重要", "weights": { "greenery": 25, "housing": 15 } },
+      { "text": "愿意牺牲一点点", "weights": { "greenery": 10 } },
+      { "text": "不太愿意", "weights": { "greenery": -10 } },
+      { "text": "不愿意，收入最重要", "weights": { "greenery": -25, "tech": 15 } }
+    ]
+  },
+  {
+    "id": 41,
+    "category": "🏠 居住成本",
+    "question": "你对房价/租金的承受意愿？",
+    "options": [
+      { "text": "高房价可以接受，大城市值得", "weights": { "housing": -30 } },
+      { "text": "中等偏高可以接受", "weights": { "housing": -10 } },
+      { "text": "希望性价比高，不想被房价压垮", "weights": { "housing": 20 } },
+      { "text": "房价越低越好，存钱买房更重要", "weights": { "housing": 30 } }
+    ]
+  },
+  {
+    "id": 42,
+    "category": "🏠 居住成本",
+    "question": "你买房/租房最看重什么？",
+    "options": [
+      { "text": "地段，宁愿小也要在核心区", "weights": { "housing": -20, "pace": 15 } },
+      { "text": "环境，绿化好交通方便", "weights": { "greenery": 15, "housing": 5 } },
+      { "text": "面积，宁愿远一点住得宽敞", "weights": { "housing": 20 } },
+      { "text": "价格，花最少的钱住最大的", "weights": { "housing": 30 } }
+    ]
+  },
+  {
+    "id": 43,
+    "category": "🏠 居住成本",
+    "question": "你对未来10年在哪个城市买房的规划？",
+    "options": [
+      { "text": "一线城市，哪怕很贵", "weights": { "housing": -30, "pace": 20 } },
+      { "text": "强二线，平衡发展与生活", "weights": { "housing": 0 } },
+      { "text": "省会或宜居城市", "weights": { "housing": 20 } },
+      { "text": "小城市，轻松还款最重要", "weights": { "housing": 30 } }
+    ]
+  },
+  {
+    "id": 44,
+    "category": "🏠 居住成本",
+    "question": "经济压力对你生活质量的影响？",
+    "options": [
+      { "text": "愿意为好城市承担压力", "weights": { "housing": -20 } },
+      { "text": "适度压力可以接受", "weights": { "housing": -5 } },
+      { "text": "希望财务相对宽松", "weights": { "housing": 15 } },
+      { "text": "不想有任何财务压力", "weights": { "housing": 30 } }
+    ]
+  },
+  {
+    "id": 45,
+    "category": "🌤️ 气候偏好",
+    "question": "你最喜欢哪种气候？",
+    "options": [
+      { "text": "四季分明，每季都有特色", "weights": { "climate": 10 } },
+      { "text": "温暖湿润，春秋最舒适", "weights": { "climate": 40 } },
+      { "text": "热带温暖，全年阳光", "weights": { "climate": 70 } },
+      { "text": "凉爽干燥，夏天不热", "weights": { "climate": -10 } }
+    ]
+  },
+  {
+    "id": 46,
+    "category": "🌤️ 气候偏好",
+    "question": "你能接受的最冷温度？",
+    "options": [
+      { "text": "零下十几度都没问题", "weights": { "climate": -30 } },
+      { "text": "零下几度可以接受", "weights": { "climate": -10 } },
+      { "text": "不低于0度就好", "weights": { "climate": 10 } },
+      { "text": "希望全年不低于10度", "weights": { "climate": 30 } }
+    ]
+  },
+  {
+    "id": 47,
+    "category": "🌤️ 气候偏好",
+    "question": "你对夏天高温的接受程度？",
+    "options": [
+      { "text": "完全可以接受，热就热呗", "weights": { "climate": 20 } },
+      { "text": "能接受，但希望有空调", "weights": { "climate": 10 } },
+      { "text": "有点难受，不太喜欢太热", "weights": { "climate": -10 } },
+      { "text": "非常排斥高温，热死人", "weights": { "climate": -25 } }
+    ]
+  },
+  {
+    "id": 48,
+    "category": "🌤️ 气候偏好",
+    "question": "你对潮湿气候的接受程度？",
+    "options": [
+      { "text": "完全接受，润润的挺好", "weights": { "climate": 15 } },
+      { "text": "一般接受，还好", "weights": { "climate": 5 } },
+      { "text": "不太喜欢，太粘腻了", "weights": { "climate": -10 } },
+      { "text": "非常排斥，宁愿干燥", "weights": { "climate": -20 } }
+    ]
+  },
+  {
+    "id": 49,
+    "category": "🌤️ 气候偏好",
+    "question": "对于下雪，你的态度是？",
+    "options": [
+      { "text": "非常喜欢，雪景太美了", "weights": { "climate": -25 } },
+      { "text": "偶尔下雪就好，不要太多", "weights": { "climate": 5 } },
+      { "text": "不喜欢雪，太麻烦了", "weights": { "climate": 20 } },
+      { "text": "完全不想看见雪", "weights": { "climate": 35 } }
+    ]
+  },
+  {
+    "id": 50,
+    "category": "🌤️ 气候偏好",
+    "question": "最理想的居住气候描述是？",
+    "options": [
+      { "text": "春城永春，四季如春", "weights": { "climate": 60 } },
+      { "text": "暖冬凉夏，全年舒适", "weights": { "climate": 40 } },
+      { "text": "大陆性气候，四季鲜明", "weights": { "climate": 15 } },
+      { "text": "北方干冷，冬有暖气夏清凉", "weights": { "climate": -20 } }
+    ]
+  }
+]

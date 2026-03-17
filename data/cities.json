@@ -1,0 +1,2648 @@
+[
+  {
+    "name": "北京",
+    "province": "北京",
+    "tags": [
+      "文化型",
+      "历史型",
+      "美食型"
+    ],
+    "keywords": [
+      "千年古都",
+      "文化中心",
+      "四季分明"
+    ],
+    "scores": {
+      "pace": 85,
+      "food": 80,
+      "history": 100,
+      "tech": 85,
+      "nature": 30,
+      "nightlife": 70,
+      "shopping": 90,
+      "climate": 30,
+      "housing": 5,
+      "greenery": 40
+    },
+    "description": "北京是中国文化的最高殿堂，故宫、胡同与现代CBD并肩而立，古今在这里完美交融。"
+  },
+  {
+    "name": "上海",
+    "province": "上海",
+    "tags": [
+      "国际型",
+      "时尚型",
+      "商业型"
+    ],
+    "keywords": [
+      "魔都",
+      "国际大都市",
+      "海派文化"
+    ],
+    "scores": {
+      "pace": 95,
+      "food": 75,
+      "history": 65,
+      "tech": 90,
+      "nature": 20,
+      "nightlife": 90,
+      "shopping": 100,
+      "climate": 55,
+      "housing": 5,
+      "greenery": 45
+    },
+    "description": "上海是中国最国际化的城市，外滩的霓虹与浦东的摩天楼共同构成东方最迷人的天际线。"
+  },
+  {
+    "name": "深圳",
+    "province": "广东",
+    "tags": [
+      "科技型",
+      "创业型",
+      "移民型"
+    ],
+    "keywords": [
+      "科技之城",
+      "创新之都",
+      "年轻活力"
+    ],
+    "scores": {
+      "pace": 100,
+      "food": 70,
+      "history": 20,
+      "tech": 100,
+      "nature": 35,
+      "nightlife": 80,
+      "shopping": 85,
+      "climate": 75,
+      "housing": 8,
+      "greenery": 60
+    },
+    "description": "深圳是中国最年轻的一线城市，也是创业者心中的应许之地。华为、腾讯、大疆等科技巨头在此诞生。"
+  },
+  {
+    "name": "广州",
+    "province": "广东",
+    "tags": [
+      "美食型",
+      "商业型",
+      "传统型"
+    ],
+    "keywords": [
+      "千年商都",
+      "饮食文化",
+      "老城气息"
+    ],
+    "scores": {
+      "pace": 80,
+      "food": 100,
+      "history": 80,
+      "tech": 75,
+      "nature": 40,
+      "nightlife": 80,
+      "shopping": 85,
+      "climate": 80,
+      "housing": 20,
+      "greenery": 65
+    },
+    "description": "广州是中国最懂吃的城市，没有之一。一盅两件的早茶文化延续了千年。"
+  },
+  {
+    "name": "成都",
+    "province": "四川",
+    "tags": [
+      "躺平型",
+      "社交型",
+      "文艺型"
+    ],
+    "keywords": [
+      "巴适生活",
+      "休闲惬意",
+      "美食文化"
+    ],
+    "scores": {
+      "pace": 20,
+      "food": 95,
+      "history": 80,
+      "tech": 65,
+      "nature": 55,
+      "nightlife": 75,
+      "shopping": 70,
+      "climate": 60,
+      "housing": 45,
+      "greenery": 65
+    },
+    "description": "成都是中国慢生活的代名词，也是内心渴望平静的人的精神家园。"
+  },
+  {
+    "name": "杭州",
+    "province": "浙江",
+    "tags": [
+      "文艺型",
+      "自然型",
+      "科技型"
+    ],
+    "keywords": [
+      "人间天堂",
+      "西湖美景",
+      "数字经济"
+    ],
+    "scores": {
+      "pace": 65,
+      "food": 75,
+      "history": 85,
+      "tech": 85,
+      "nature": 75,
+      "nightlife": 60,
+      "shopping": 80,
+      "climate": 60,
+      "housing": 25,
+      "greenery": 80
+    },
+    "description": "杭州是古典与现代最完美融合的城市。西湖烟雨、龙井茶香、白堤苏堤构成了一幅千年流传的山水画卷。"
+  },
+  {
+    "name": "武汉",
+    "province": "湖北",
+    "tags": [
+      "文化型",
+      "美食型",
+      "热情型"
+    ],
+    "keywords": [
+      "九省通衢",
+      "大学城",
+      "热干面"
+    ],
+    "scores": {
+      "pace": 70,
+      "food": 85,
+      "history": 75,
+      "tech": 70,
+      "nature": 55,
+      "nightlife": 70,
+      "shopping": 70,
+      "climate": 55,
+      "housing": 50,
+      "greenery": 60
+    },
+    "description": "武汉是中部最有烟火气的城市，也是大学生密度最高的城市之一。"
+  },
+  {
+    "name": "西安",
+    "province": "陕西",
+    "tags": [
+      "历史型",
+      "文化型",
+      "美食型"
+    ],
+    "keywords": [
+      "十三朝古都",
+      "古城墙",
+      "陕西小吃"
+    ],
+    "scores": {
+      "pace": 45,
+      "food": 90,
+      "history": 100,
+      "tech": 55,
+      "nature": 35,
+      "nightlife": 65,
+      "shopping": 60,
+      "climate": 40,
+      "housing": 55,
+      "greenery": 35
+    },
+    "description": "西安是中国历史最厚重的城市，十三朝古都的沉淀让每一块城砖都在诉说故事。"
+  },
+  {
+    "name": "南京",
+    "province": "江苏",
+    "tags": [
+      "文艺型",
+      "文化型",
+      "精致型"
+    ],
+    "keywords": [
+      "六朝古都",
+      "文艺气质",
+      "梧桐树下"
+    ],
+    "scores": {
+      "pace": 60,
+      "food": 78,
+      "history": 95,
+      "tech": 68,
+      "nature": 60,
+      "nightlife": 65,
+      "shopping": 72,
+      "climate": 55,
+      "housing": 35,
+      "greenery": 75
+    },
+    "description": "南京是中国最具文艺气质的历史名城，六朝古都的厚重与梧桐大道的浪漫构成了独特的城市美学。"
+  },
+  {
+    "name": "重庆",
+    "province": "重庆",
+    "tags": [
+      "个性型",
+      "美食型",
+      "社交型"
+    ],
+    "keywords": [
+      "山城",
+      "火锅",
+      "江湖气息"
+    ],
+    "scores": {
+      "pace": 65,
+      "food": 95,
+      "history": 70,
+      "tech": 60,
+      "nature": 65,
+      "nightlife": 80,
+      "shopping": 70,
+      "climate": 65,
+      "housing": 50,
+      "greenery": 60
+    },
+    "description": "重庆是中国最魔幻的3D城市，山城地形造就了世界上独一无二的城市形态。"
+  },
+  {
+    "name": "苏州",
+    "province": "江苏",
+    "tags": [
+      "文艺型",
+      "传统型",
+      "精致型"
+    ],
+    "keywords": [
+      "江南水乡",
+      "园林之城",
+      "温婉雅致"
+    ],
+    "scores": {
+      "pace": 45,
+      "food": 72,
+      "history": 90,
+      "tech": 70,
+      "nature": 70,
+      "nightlife": 50,
+      "shopping": 75,
+      "climate": 55,
+      "housing": 30,
+      "greenery": 75
+    },
+    "description": "苏州是江南最精致的城市，园林、水巷、评弹共同构成了这座城市温婉的气质。"
+  },
+  {
+    "name": "天津",
+    "province": "天津",
+    "tags": [
+      "传统型",
+      "美食型",
+      "市井型"
+    ],
+    "keywords": [
+      "相声之都",
+      "海鲜美食",
+      "近代历史"
+    ],
+    "scores": {
+      "pace": 55,
+      "food": 82,
+      "history": 75,
+      "tech": 55,
+      "nature": 25,
+      "nightlife": 60,
+      "shopping": 68,
+      "climate": 30,
+      "housing": 40,
+      "greenery": 40
+    },
+    "description": "天津是北方最有烟火气的城市，相声文化在这里生根发芽。"
+  },
+  {
+    "name": "长沙",
+    "province": "湖南",
+    "tags": [
+      "娱乐型",
+      "美食型",
+      "社交型"
+    ],
+    "keywords": [
+      "夜经济",
+      "芒果TV",
+      "辣味文化"
+    ],
+    "scores": {
+      "pace": 70,
+      "food": 92,
+      "history": 65,
+      "tech": 60,
+      "nature": 50,
+      "nightlife": 90,
+      "shopping": 72,
+      "climate": 60,
+      "housing": 55,
+      "greenery": 55
+    },
+    "description": "长沙是中国娱乐经济最发达的城市，芒果TV与抖音网红让这座城市成为流量中心。"
+  },
+  {
+    "name": "青岛",
+    "province": "山东",
+    "tags": [
+      "自然型",
+      "社交型",
+      "休闲型"
+    ],
+    "keywords": [
+      "海滨风情",
+      "啤酒之城",
+      "红瓦绿树"
+    ],
+    "scores": {
+      "pace": 50,
+      "food": 80,
+      "history": 65,
+      "tech": 55,
+      "nature": 80,
+      "nightlife": 65,
+      "shopping": 65,
+      "climate": 45,
+      "housing": 45,
+      "greenery": 70
+    },
+    "description": "青岛是中国最美的海滨城市之一，红瓦绿树配碧海蓝天。"
+  },
+  {
+    "name": "郑州",
+    "province": "河南",
+    "tags": [
+      "传统型",
+      "美食型",
+      "务实型"
+    ],
+    "keywords": [
+      "交通枢纽",
+      "中原文化",
+      "烩面"
+    ],
+    "scores": {
+      "pace": 70,
+      "food": 78,
+      "history": 80,
+      "tech": 55,
+      "nature": 30,
+      "nightlife": 55,
+      "shopping": 60,
+      "climate": 40,
+      "housing": 60,
+      "greenery": 35
+    },
+    "description": "郑州是中国最重要的交通枢纽之一，高铁可达全国几乎所有主要城市。"
+  },
+  {
+    "name": "大连",
+    "province": "辽宁",
+    "tags": [
+      "自然型",
+      "文艺型",
+      "躺平型"
+    ],
+    "keywords": [
+      "北方明珠",
+      "海滨城市",
+      "浪漫之都"
+    ],
+    "scores": {
+      "pace": 40,
+      "food": 75,
+      "history": 60,
+      "tech": 55,
+      "nature": 85,
+      "nightlife": 55,
+      "shopping": 65,
+      "climate": 35,
+      "housing": 50,
+      "greenery": 70
+    },
+    "description": "大连是东北最美丽的城市，被誉为北方明珠。"
+  },
+  {
+    "name": "厦门",
+    "province": "福建",
+    "tags": [
+      "文艺型",
+      "自然型",
+      "精致型"
+    ],
+    "keywords": [
+      "鼓浪屿",
+      "海岛风情",
+      "慢生活"
+    ],
+    "scores": {
+      "pace": 35,
+      "food": 78,
+      "history": 65,
+      "tech": 55,
+      "nature": 85,
+      "nightlife": 60,
+      "shopping": 65,
+      "climate": 72,
+      "housing": 35,
+      "greenery": 80
+    },
+    "description": "厦门是中国最适合慢生活的海滨城市，鼓浪屿上的钢琴声与咖啡香气飘散在海风里。"
+  },
+  {
+    "name": "宁波",
+    "province": "浙江",
+    "tags": [
+      "商业型",
+      "传统型",
+      "精致型"
+    ],
+    "keywords": [
+      "商帮文化",
+      "港口城市",
+      "温婉精致"
+    ],
+    "scores": {
+      "pace": 65,
+      "food": 72,
+      "history": 78,
+      "tech": 68,
+      "nature": 55,
+      "nightlife": 55,
+      "shopping": 72,
+      "climate": 58,
+      "housing": 35,
+      "greenery": 62
+    },
+    "description": "宁波是长三角最被低估的城市之一，宁波商帮的精神遗产让这座城市骨子里透着务实与智慧。"
+  },
+  {
+    "name": "昆明",
+    "province": "云南",
+    "tags": [
+      "自然型",
+      "躺平型",
+      "探索型"
+    ],
+    "keywords": [
+      "春城",
+      "四季如春",
+      "民族风情"
+    ],
+    "scores": {
+      "pace": 25,
+      "food": 80,
+      "history": 60,
+      "tech": 45,
+      "nature": 85,
+      "nightlife": 55,
+      "shopping": 55,
+      "climate": 85,
+      "housing": 60,
+      "greenery": 85
+    },
+    "description": "昆明是中国气候最宜人的省会城市，全年平均气温约15度，四季如春。"
+  },
+  {
+    "name": "合肥",
+    "province": "安徽",
+    "tags": [
+      "科技型",
+      "务实型",
+      "发展型"
+    ],
+    "keywords": [
+      "科研之城",
+      "新兴科技",
+      "量子信息"
+    ],
+    "scores": {
+      "pace": 70,
+      "food": 68,
+      "history": 60,
+      "tech": 85,
+      "nature": 45,
+      "nightlife": 55,
+      "shopping": 60,
+      "climate": 52,
+      "housing": 55,
+      "greenery": 55
+    },
+    "description": "合肥是中国科技崛起最快的城市之一，量子信息、人工智能、新能源汽车产业在此高度聚集。"
+  },
+  {
+    "name": "丽江",
+    "province": "云南",
+    "tags": [
+      "文艺型",
+      "探索型",
+      "躺平型"
+    ],
+    "keywords": [
+      "古城风情",
+      "纳西文化",
+      "慢时光"
+    ],
+    "scores": {
+      "pace": 10,
+      "food": 72,
+      "history": 78,
+      "tech": 20,
+      "nature": 95,
+      "nightlife": 50,
+      "shopping": 50,
+      "climate": 75,
+      "housing": 70,
+      "greenery": 90
+    },
+    "description": "丽江是世界文化遗产，也是无数心怀浪漫的人梦寐以求的慢生活圣地。"
+  },
+  {
+    "name": "大理",
+    "province": "云南",
+    "tags": [
+      "文艺型",
+      "探索型",
+      "自由型"
+    ],
+    "keywords": [
+      "苍山洱海",
+      "白族文化",
+      "自由之地"
+    ],
+    "scores": {
+      "pace": 10,
+      "food": 70,
+      "history": 72,
+      "tech": 15,
+      "nature": 100,
+      "nightlife": 45,
+      "shopping": 45,
+      "climate": 80,
+      "housing": 75,
+      "greenery": 92
+    },
+    "description": "大理是中国最具自由精神的城市，苍山如屏、洱海如镜。"
+  },
+  {
+    "name": "三亚",
+    "province": "海南",
+    "tags": [
+      "度假型",
+      "自然型",
+      "休闲型"
+    ],
+    "keywords": [
+      "热带天堂",
+      "阳光沙滩",
+      "免税购物"
+    ],
+    "scores": {
+      "pace": 15,
+      "food": 80,
+      "history": 30,
+      "tech": 35,
+      "nature": 95,
+      "nightlife": 70,
+      "shopping": 80,
+      "climate": 100,
+      "housing": 35,
+      "greenery": 85
+    },
+    "description": "三亚是中国最南端的热带度假天堂，全年阳光充沛。"
+  },
+  {
+    "name": "西双版纳",
+    "province": "云南",
+    "tags": [
+      "探索型",
+      "自然型",
+      "异域型"
+    ],
+    "keywords": [
+      "热带雨林",
+      "傣族风情",
+      "慵懒时光"
+    ],
+    "scores": {
+      "pace": 10,
+      "food": 75,
+      "history": 65,
+      "tech": 15,
+      "nature": 100,
+      "nightlife": 45,
+      "shopping": 40,
+      "climate": 95,
+      "housing": 80,
+      "greenery": 100
+    },
+    "description": "西双版纳是中国最神秘的热带边境城市，热带雨林覆盖率极高。"
+  },
+  {
+    "name": "海口",
+    "province": "海南",
+    "tags": [
+      "自然型",
+      "休闲型",
+      "传统型"
+    ],
+    "keywords": [
+      "椰城",
+      "骑楼老街",
+      "海南美食"
+    ],
+    "scores": {
+      "pace": 30,
+      "food": 82,
+      "history": 62,
+      "tech": 40,
+      "nature": 85,
+      "nightlife": 55,
+      "shopping": 60,
+      "climate": 98,
+      "housing": 45,
+      "greenery": 82
+    },
+    "description": "海口是海南自贸港的核心城市，兼具热带风情与经济政策红利双重魅力。"
+  },
+  {
+    "name": "珠海",
+    "province": "广东",
+    "tags": [
+      "自然型",
+      "精致型",
+      "休闲型"
+    ],
+    "keywords": [
+      "浪漫之城",
+      "海滨花园",
+      "宜居"
+    ],
+    "scores": {
+      "pace": 30,
+      "food": 75,
+      "history": 45,
+      "tech": 55,
+      "nature": 88,
+      "nightlife": 50,
+      "shopping": 65,
+      "climate": 82,
+      "housing": 35,
+      "greenery": 85
+    },
+    "description": "珠海是全国宜居指数最高的城市之一，被称为浪漫之城实至名归。"
+  },
+  {
+    "name": "桂林",
+    "province": "广西",
+    "tags": [
+      "自然型",
+      "探索型",
+      "文艺型"
+    ],
+    "keywords": [
+      "山水甲天下",
+      "漓江",
+      "喀斯特地貌"
+    ],
+    "scores": {
+      "pace": 20,
+      "food": 72,
+      "history": 68,
+      "tech": 30,
+      "nature": 100,
+      "nightlife": 40,
+      "shopping": 45,
+      "climate": 70,
+      "housing": 72,
+      "greenery": 90
+    },
+    "description": "桂林是中国乃至世界山水画的原型，漓江两岸的喀斯特峰林构成了无与伦比的自然奇观。"
+  },
+  {
+    "name": "黄山",
+    "province": "安徽",
+    "tags": [
+      "自然型",
+      "文艺型",
+      "传统型"
+    ],
+    "keywords": [
+      "天下第一奇山",
+      "徽派建筑",
+      "云海"
+    ],
+    "scores": {
+      "pace": 15,
+      "food": 68,
+      "history": 80,
+      "tech": 20,
+      "nature": 100,
+      "nightlife": 30,
+      "shopping": 40,
+      "climate": 60,
+      "housing": 78,
+      "greenery": 95
+    },
+    "description": "黄山是中国山水美学的巅峰，云海、奇松、怪石、温泉构成了令无数文人墨客倾倒的四绝。"
+  },
+  {
+    "name": "张家界",
+    "province": "湖南",
+    "tags": [
+      "探索型",
+      "自然型",
+      "冒险型"
+    ],
+    "keywords": [
+      "阿凡达取景地",
+      "奇峰异石",
+      "自然奇观"
+    ],
+    "scores": {
+      "pace": 20,
+      "food": 70,
+      "history": 50,
+      "tech": 15,
+      "nature": 100,
+      "nightlife": 35,
+      "shopping": 40,
+      "climate": 62,
+      "housing": 78,
+      "greenery": 92
+    },
+    "description": "张家界是中国最震撼的自然奇观之一，《阿凡达》哈利路亚山的原型正是这里的悬浮峰林。"
+  },
+  {
+    "name": "哈尔滨",
+    "province": "黑龙江",
+    "tags": [
+      "文艺型",
+      "传统型",
+      "异域型"
+    ],
+    "keywords": [
+      "冰雪之城",
+      "欧式建筑",
+      "东北美食"
+    ],
+    "scores": {
+      "pace": 35,
+      "food": 80,
+      "history": 70,
+      "tech": 40,
+      "nature": 60,
+      "nightlife": 55,
+      "shopping": 58,
+      "climate": 5,
+      "housing": 70,
+      "greenery": 50
+    },
+    "description": "哈尔滨是中国最具异域风情的城市，中央大街的俄式巴洛克建筑让人恍若身处欧洲。"
+  },
+  {
+    "name": "长春",
+    "province": "吉林",
+    "tags": [
+      "传统型",
+      "文化型",
+      "务实型"
+    ],
+    "keywords": [
+      "汽车之城",
+      "电影城",
+      "东北风情"
+    ],
+    "scores": {
+      "pace": 40,
+      "food": 75,
+      "history": 62,
+      "tech": 55,
+      "nature": 50,
+      "nightlife": 48,
+      "shopping": 58,
+      "climate": 10,
+      "housing": 72,
+      "greenery": 52
+    },
+    "description": "长春是中国汽车工业的摇篮，一汽集团从这里走向全国。"
+  },
+  {
+    "name": "沈阳",
+    "province": "辽宁",
+    "tags": [
+      "历史型",
+      "传统型",
+      "务实型"
+    ],
+    "keywords": [
+      "盛京故都",
+      "工业重镇",
+      "东北文化"
+    ],
+    "scores": {
+      "pace": 50,
+      "food": 78,
+      "history": 80,
+      "tech": 50,
+      "nature": 40,
+      "nightlife": 55,
+      "shopping": 60,
+      "climate": 15,
+      "housing": 65,
+      "greenery": 45
+    },
+    "description": "沈阳是清朝的发祥之地，故宫与福陵、昭陵共同构成了东北历史文化的核心。"
+  },
+  {
+    "name": "乌鲁木齐",
+    "province": "新疆",
+    "tags": [
+      "探索型",
+      "异域型",
+      "自然型"
+    ],
+    "keywords": [
+      "西域风情",
+      "多民族",
+      "中亚交汇"
+    ],
+    "scores": {
+      "pace": 40,
+      "food": 85,
+      "history": 72,
+      "tech": 38,
+      "nature": 75,
+      "nightlife": 50,
+      "shopping": 55,
+      "climate": 20,
+      "housing": 68,
+      "greenery": 35
+    },
+    "description": "乌鲁木齐是中国离海洋最远的城市，也是通往中亚的重要门户。"
+  },
+  {
+    "name": "兰州",
+    "province": "甘肃",
+    "tags": [
+      "传统型",
+      "美食型",
+      "务实型"
+    ],
+    "keywords": [
+      "黄河穿城",
+      "拉面故乡",
+      "西北风情"
+    ],
+    "scores": {
+      "pace": 40,
+      "food": 80,
+      "history": 72,
+      "tech": 38,
+      "nature": 55,
+      "nightlife": 45,
+      "shopping": 50,
+      "climate": 32,
+      "housing": 72,
+      "greenery": 35
+    },
+    "description": "兰州是中国唯一一座黄河穿城而过的省会城市。"
+  },
+  {
+    "name": "西宁",
+    "province": "青海",
+    "tags": [
+      "探索型",
+      "自然型",
+      "传统型"
+    ],
+    "keywords": [
+      "高原城市",
+      "青藏门户",
+      "藏族文化"
+    ],
+    "scores": {
+      "pace": 25,
+      "food": 72,
+      "history": 65,
+      "tech": 30,
+      "nature": 88,
+      "nightlife": 38,
+      "shopping": 42,
+      "climate": 45,
+      "housing": 72,
+      "greenery": 45
+    },
+    "description": "西宁是前往青藏高原的门户城市，海拔2200米的高原气候让夏季清凉宜人。"
+  },
+  {
+    "name": "拉萨",
+    "province": "西藏",
+    "tags": [
+      "探索型",
+      "精神型",
+      "自然型"
+    ],
+    "keywords": [
+      "日光之城",
+      "布达拉宫",
+      "藏传佛教"
+    ],
+    "scores": {
+      "pace": 10,
+      "food": 65,
+      "history": 88,
+      "tech": 15,
+      "nature": 95,
+      "nightlife": 30,
+      "shopping": 40,
+      "climate": 55,
+      "housing": 65,
+      "greenery": 40
+    },
+    "description": "拉萨是离天空最近的城市，布达拉宫金顶在阳光下熠熠生辉。"
+  },
+  {
+    "name": "银川",
+    "province": "宁夏",
+    "tags": [
+      "传统型",
+      "探索型",
+      "务实型"
+    ],
+    "keywords": [
+      "塞上江南",
+      "贺兰山",
+      "西夏文化"
+    ],
+    "scores": {
+      "pace": 30,
+      "food": 75,
+      "history": 70,
+      "tech": 35,
+      "nature": 70,
+      "nightlife": 40,
+      "shopping": 48,
+      "climate": 30,
+      "housing": 75,
+      "greenery": 40
+    },
+    "description": "银川是塞上江南的核心城市，贺兰山岩画、西夏王陵是中华文明中最神秘也最独特的历史遗迹。"
+  },
+  {
+    "name": "贵阳",
+    "province": "贵州",
+    "tags": [
+      "自然型",
+      "美食型",
+      "躺平型"
+    ],
+    "keywords": [
+      "避暑之都",
+      "苗族文化",
+      "酸汤鱼"
+    ],
+    "scores": {
+      "pace": 25,
+      "food": 88,
+      "history": 60,
+      "tech": 45,
+      "nature": 82,
+      "nightlife": 55,
+      "shopping": 52,
+      "climate": 72,
+      "housing": 72,
+      "greenery": 80
+    },
+    "description": "贵阳是中国最著名的避暑之都，夏季平均气温仅约23度。"
+  },
+  {
+    "name": "遵义",
+    "province": "贵州",
+    "tags": [
+      "历史型",
+      "传统型",
+      "务实型"
+    ],
+    "keywords": [
+      "红色文化",
+      "茅台故里",
+      "黔北风情"
+    ],
+    "scores": {
+      "pace": 30,
+      "food": 80,
+      "history": 75,
+      "tech": 30,
+      "nature": 70,
+      "nightlife": 42,
+      "shopping": 45,
+      "climate": 65,
+      "housing": 78,
+      "greenery": 72
+    },
+    "description": "遵义是中国红色文化最重要的城市之一，遵义会议会址是每位中国人心中的历史坐标。"
+  },
+  {
+    "name": "南宁",
+    "province": "广西",
+    "tags": [
+      "自然型",
+      "传统型",
+      "休闲型"
+    ],
+    "keywords": [
+      "绿城",
+      "壮族文化",
+      "东盟门户"
+    ],
+    "scores": {
+      "pace": 40,
+      "food": 82,
+      "history": 60,
+      "tech": 45,
+      "nature": 80,
+      "nightlife": 60,
+      "shopping": 60,
+      "climate": 85,
+      "housing": 60,
+      "greenery": 88
+    },
+    "description": "南宁是中国绿化覆盖率最高的城市之一，四季常绿，植被茂盛，空气清新。"
+  },
+  {
+    "name": "北海",
+    "province": "广西",
+    "tags": [
+      "自然型",
+      "休闲型",
+      "度假型"
+    ],
+    "keywords": [
+      "银滩",
+      "海丝起点",
+      "慢生活"
+    ],
+    "scores": {
+      "pace": 15,
+      "food": 80,
+      "history": 65,
+      "tech": 25,
+      "nature": 92,
+      "nightlife": 45,
+      "shopping": 48,
+      "climate": 88,
+      "housing": 65,
+      "greenery": 80
+    },
+    "description": "北海是中国最纯净的海滨城市之一，银滩绵延二十余公里。"
+  },
+  {
+    "name": "湛江",
+    "province": "广东",
+    "tags": [
+      "自然型",
+      "美食型",
+      "休闲型"
+    ],
+    "keywords": [
+      "海鲜之都",
+      "红土地",
+      "慢生活"
+    ],
+    "scores": {
+      "pace": 20,
+      "food": 90,
+      "history": 55,
+      "tech": 30,
+      "nature": 88,
+      "nightlife": 48,
+      "shopping": 50,
+      "climate": 90,
+      "housing": 70,
+      "greenery": 80
+    },
+    "description": "湛江是中国海鲜最肥美的城市之一。"
+  },
+  {
+    "name": "福州",
+    "province": "福建",
+    "tags": [
+      "传统型",
+      "美食型",
+      "商业型"
+    ],
+    "keywords": [
+      "有福之州",
+      "闽菜发源",
+      "海峡城市"
+    ],
+    "scores": {
+      "pace": 55,
+      "food": 82,
+      "history": 78,
+      "tech": 60,
+      "nature": 62,
+      "nightlife": 58,
+      "shopping": 65,
+      "climate": 72,
+      "housing": 40,
+      "greenery": 72
+    },
+    "description": "福州是'有福之州'，也是闽菜的发祥地。"
+  },
+  {
+    "name": "泉州",
+    "province": "福建",
+    "tags": [
+      "历史型",
+      "传统型",
+      "美食型"
+    ],
+    "keywords": [
+      "海丝起点",
+      "闽南文化",
+      "多元宗教"
+    ],
+    "scores": {
+      "pace": 40,
+      "food": 85,
+      "history": 95,
+      "tech": 45,
+      "nature": 58,
+      "nightlife": 55,
+      "shopping": 58,
+      "climate": 72,
+      "housing": 50,
+      "greenery": 62
+    },
+    "description": "泉州是世界海上丝绸之路的起点，2021年成功列入世界文化遗产名录。"
+  },
+  {
+    "name": "温州",
+    "province": "浙江",
+    "tags": [
+      "商业型",
+      "务实型",
+      "传统型"
+    ],
+    "keywords": [
+      "温商精神",
+      "民营经济",
+      "瓯越文化"
+    ],
+    "scores": {
+      "pace": 80,
+      "food": 78,
+      "history": 68,
+      "tech": 60,
+      "nature": 62,
+      "nightlife": 60,
+      "shopping": 72,
+      "climate": 62,
+      "housing": 35,
+      "greenery": 60
+    },
+    "description": "温州是中国民营经济最发达的城市之一。"
+  },
+  {
+    "name": "绍兴",
+    "province": "浙江",
+    "tags": [
+      "文艺型",
+      "历史型",
+      "传统型"
+    ],
+    "keywords": [
+      "水乡古城",
+      "鲁迅故里",
+      "黄酒文化"
+    ],
+    "scores": {
+      "pace": 35,
+      "food": 72,
+      "history": 88,
+      "tech": 50,
+      "nature": 65,
+      "nightlife": 45,
+      "shopping": 58,
+      "climate": 58,
+      "housing": 45,
+      "greenery": 68
+    },
+    "description": "绍兴是中国最具文化底蕴的水乡古城。"
+  },
+  {
+    "name": "扬州",
+    "province": "江苏",
+    "tags": [
+      "文艺型",
+      "传统型",
+      "美食型"
+    ],
+    "keywords": [
+      "扬州慢",
+      "园林古城",
+      "淮扬菜"
+    ],
+    "scores": {
+      "pace": 20,
+      "food": 85,
+      "history": 90,
+      "tech": 40,
+      "nature": 65,
+      "nightlife": 45,
+      "shopping": 58,
+      "climate": 55,
+      "housing": 55,
+      "greenery": 72
+    },
+    "description": "扬州自古以来是江南最富庶的城市之一，烟花三月的繁华至今仍可在瘦西湖与个园中寻觅。"
+  },
+  {
+    "name": "洛阳",
+    "province": "河南",
+    "tags": [
+      "历史型",
+      "文化型",
+      "传统型"
+    ],
+    "keywords": [
+      "十三朝古都",
+      "牡丹之城",
+      "龙门石窟"
+    ],
+    "scores": {
+      "pace": 45,
+      "food": 78,
+      "history": 100,
+      "tech": 45,
+      "nature": 50,
+      "nightlife": 55,
+      "shopping": 55,
+      "climate": 42,
+      "housing": 62,
+      "greenery": 48
+    },
+    "description": "洛阳是中国建都历史最长的城市，十三朝古都的底蕴让每一寸土地都承载着历史的厚重。"
+  },
+  {
+    "name": "开封",
+    "province": "河南",
+    "tags": [
+      "历史型",
+      "美食型",
+      "传统型"
+    ],
+    "keywords": [
+      "七朝古都",
+      "宋文化",
+      "夜市小吃"
+    ],
+    "scores": {
+      "pace": 40,
+      "food": 82,
+      "history": 98,
+      "tech": 35,
+      "nature": 35,
+      "nightlife": 68,
+      "shopping": 50,
+      "climate": 42,
+      "housing": 70,
+      "greenery": 38
+    },
+    "description": "开封是宋文化的核心发源地，《清明上河图》里那个车水马龙的繁华，至今仍在鼓楼夜市中延续。"
+  },
+  {
+    "name": "济南",
+    "province": "山东",
+    "tags": [
+      "传统型",
+      "文化型",
+      "务实型"
+    ],
+    "keywords": [
+      "泉城",
+      "历史名城",
+      "山东文化"
+    ],
+    "scores": {
+      "pace": 55,
+      "food": 78,
+      "history": 80,
+      "tech": 55,
+      "nature": 50,
+      "nightlife": 58,
+      "shopping": 65,
+      "climate": 35,
+      "housing": 50,
+      "greenery": 55
+    },
+    "description": "济南是中国最著名的泉城，七十二泉星罗棋布。"
+  },
+  {
+    "name": "烟台",
+    "province": "山东",
+    "tags": [
+      "自然型",
+      "美食型",
+      "休闲型"
+    ],
+    "keywords": [
+      "葡萄酒之乡",
+      "海滨城市",
+      "苹果之乡"
+    ],
+    "scores": {
+      "pace": 35,
+      "food": 82,
+      "history": 60,
+      "tech": 45,
+      "nature": 80,
+      "nightlife": 52,
+      "shopping": 58,
+      "climate": 40,
+      "housing": 55,
+      "greenery": 65
+    },
+    "description": "烟台是中国最著名的葡萄酒产区。"
+  },
+  {
+    "name": "威海",
+    "province": "山东",
+    "tags": [
+      "自然型",
+      "休闲型",
+      "精致型"
+    ],
+    "keywords": [
+      "宜居城市",
+      "海滨花园",
+      "清新空气"
+    ],
+    "scores": {
+      "pace": 25,
+      "food": 75,
+      "history": 55,
+      "tech": 42,
+      "nature": 88,
+      "nightlife": 42,
+      "shopping": 52,
+      "climate": 38,
+      "housing": 58,
+      "greenery": 78
+    },
+    "description": "威海是中国宜居指数长期名列前茅的城市。"
+  },
+  {
+    "name": "淄博",
+    "province": "山东",
+    "tags": [
+      "美食型",
+      "传统型",
+      "社交型"
+    ],
+    "keywords": [
+      "烧烤之城",
+      "齐文化",
+      "陶瓷之乡"
+    ],
+    "scores": {
+      "pace": 50,
+      "food": 90,
+      "history": 82,
+      "tech": 48,
+      "nature": 42,
+      "nightlife": 65,
+      "shopping": 55,
+      "climate": 35,
+      "housing": 68,
+      "greenery": 42
+    },
+    "description": "淄博因烧烤而火遍全国。"
+  },
+  {
+    "name": "无锡",
+    "province": "江苏",
+    "tags": [
+      "商业型",
+      "传统型",
+      "精致型"
+    ],
+    "keywords": [
+      "太湖明珠",
+      "工商名城",
+      "惠山泥人"
+    ],
+    "scores": {
+      "pace": 65,
+      "food": 72,
+      "history": 78,
+      "tech": 68,
+      "nature": 65,
+      "nightlife": 55,
+      "shopping": 72,
+      "climate": 57,
+      "housing": 38,
+      "greenery": 68
+    },
+    "description": "无锡是长三角经济实力最强的城市之一。"
+  },
+  {
+    "name": "常州",
+    "province": "江苏",
+    "tags": [
+      "商业型",
+      "务实型",
+      "科技型"
+    ],
+    "keywords": [
+      "新能源之都",
+      "恐龙园",
+      "运河文化"
+    ],
+    "scores": {
+      "pace": 65,
+      "food": 70,
+      "history": 72,
+      "tech": 72,
+      "nature": 55,
+      "nightlife": 52,
+      "shopping": 65,
+      "climate": 55,
+      "housing": 50,
+      "greenery": 58
+    },
+    "description": "常州是中国新能源汽车产业最重要的聚集地之一。"
+  },
+  {
+    "name": "嘉兴",
+    "province": "浙江",
+    "tags": [
+      "传统型",
+      "文化型",
+      "精致型"
+    ],
+    "keywords": [
+      "红船精神",
+      "江南水乡",
+      "粽子之乡"
+    ],
+    "scores": {
+      "pace": 45,
+      "food": 72,
+      "history": 82,
+      "tech": 58,
+      "nature": 62,
+      "nightlife": 45,
+      "shopping": 60,
+      "climate": 57,
+      "housing": 42,
+      "greenery": 65
+    },
+    "description": "嘉兴是中国近现代史上具有特殊意义的城市。"
+  },
+  {
+    "name": "湖州",
+    "province": "浙江",
+    "tags": [
+      "自然型",
+      "文艺型",
+      "躺平型"
+    ],
+    "keywords": [
+      "莫干山",
+      "江南水乡",
+      "丝绸之府"
+    ],
+    "scores": {
+      "pace": 25,
+      "food": 70,
+      "history": 78,
+      "tech": 48,
+      "nature": 85,
+      "nightlife": 40,
+      "shopping": 55,
+      "climate": 58,
+      "housing": 55,
+      "greenery": 82
+    },
+    "description": "湖州是中国民宿经济最发达的城市之一。"
+  },
+  {
+    "name": "南昌",
+    "province": "江西",
+    "tags": [
+      "传统型",
+      "文化型",
+      "务实型"
+    ],
+    "keywords": [
+      "革命圣地",
+      "赣鄱文化",
+      "瓷都近邻"
+    ],
+    "scores": {
+      "pace": 60,
+      "food": 78,
+      "history": 75,
+      "tech": 52,
+      "nature": 58,
+      "nightlife": 60,
+      "shopping": 58,
+      "climate": 60,
+      "housing": 60,
+      "greenery": 60
+    },
+    "description": "南昌是中国革命的重要策源地。"
+  },
+  {
+    "name": "景德镇",
+    "province": "江西",
+    "tags": [
+      "文艺型",
+      "历史型",
+      "传统型"
+    ],
+    "keywords": [
+      "瓷都",
+      "陶瓷文化",
+      "古窑文化"
+    ],
+    "scores": {
+      "pace": 20,
+      "food": 68,
+      "history": 90,
+      "tech": 28,
+      "nature": 65,
+      "nightlife": 38,
+      "shopping": 48,
+      "climate": 60,
+      "housing": 70,
+      "greenery": 65
+    },
+    "description": "景德镇是世界陶瓷艺术之都。"
+  },
+  {
+    "name": "太原",
+    "province": "山西",
+    "tags": [
+      "历史型",
+      "传统型",
+      "务实型"
+    ],
+    "keywords": [
+      "晋文化",
+      "醋都",
+      "能源之城"
+    ],
+    "scores": {
+      "pace": 50,
+      "food": 78,
+      "history": 85,
+      "tech": 48,
+      "nature": 38,
+      "nightlife": 50,
+      "shopping": 55,
+      "climate": 28,
+      "housing": 60,
+      "greenery": 35
+    },
+    "description": "太原是晋文化的核心城市。"
+  },
+  {
+    "name": "呼和浩特",
+    "province": "内蒙古",
+    "tags": [
+      "探索型",
+      "传统型",
+      "自然型"
+    ],
+    "keywords": [
+      "草原之城",
+      "乳都",
+      "蒙古文化"
+    ],
+    "scores": {
+      "pace": 35,
+      "food": 80,
+      "history": 68,
+      "tech": 38,
+      "nature": 80,
+      "nightlife": 45,
+      "shopping": 48,
+      "climate": 10,
+      "housing": 68,
+      "greenery": 40
+    },
+    "description": "呼和浩特是通往内蒙古大草原的门户城市。"
+  },
+  {
+    "name": "鄂尔多斯",
+    "province": "内蒙古",
+    "tags": [
+      "自然型",
+      "传统型",
+      "务实型"
+    ],
+    "keywords": [
+      "羊绒之都",
+      "能源富城",
+      "草原风光"
+    ],
+    "scores": {
+      "pace": 35,
+      "food": 78,
+      "history": 60,
+      "tech": 40,
+      "nature": 80,
+      "nightlife": 38,
+      "shopping": 48,
+      "climate": 15,
+      "housing": 60,
+      "greenery": 35
+    },
+    "description": "鄂尔多斯是中国人均GDP最高的城市之一。"
+  },
+  {
+    "name": "包头",
+    "province": "内蒙古",
+    "tags": [
+      "务实型",
+      "工业型",
+      "传统型"
+    ],
+    "keywords": [
+      "草原钢城",
+      "稀土之都",
+      "北方重工"
+    ],
+    "scores": {
+      "pace": 50,
+      "food": 75,
+      "history": 55,
+      "tech": 52,
+      "nature": 55,
+      "nightlife": 42,
+      "shopping": 50,
+      "climate": 12,
+      "housing": 68,
+      "greenery": 38
+    },
+    "description": "包头是中国稀土工业的核心基地。"
+  },
+  {
+    "name": "襄阳",
+    "province": "湖北",
+    "tags": [
+      "历史型",
+      "传统型",
+      "美食型"
+    ],
+    "keywords": [
+      "卧龙出山",
+      "汉江之畔",
+      "牛肉面"
+    ],
+    "scores": {
+      "pace": 42,
+      "food": 80,
+      "history": 85,
+      "tech": 40,
+      "nature": 60,
+      "nightlife": 50,
+      "shopping": 50,
+      "climate": 52,
+      "housing": 68,
+      "greenery": 55
+    },
+    "description": "襄阳是诸葛亮出山之地。"
+  },
+  {
+    "name": "宜昌",
+    "province": "湖北",
+    "tags": [
+      "自然型",
+      "传统型",
+      "休闲型"
+    ],
+    "keywords": [
+      "三峡门户",
+      "峡江风光",
+      "屈原故里"
+    ],
+    "scores": {
+      "pace": 35,
+      "food": 72,
+      "history": 72,
+      "tech": 38,
+      "nature": 88,
+      "nightlife": 45,
+      "shopping": 48,
+      "climate": 62,
+      "housing": 68,
+      "greenery": 80
+    },
+    "description": "宜昌是三峡大坝所在地。"
+  },
+  {
+    "name": "汕头",
+    "province": "广东",
+    "tags": [
+      "美食型",
+      "传统型",
+      "商业型"
+    ],
+    "keywords": [
+      "潮汕文化",
+      "功夫茶",
+      "海鲜天堂"
+    ],
+    "scores": {
+      "pace": 55,
+      "food": 95,
+      "history": 75,
+      "tech": 45,
+      "nature": 65,
+      "nightlife": 62,
+      "shopping": 58,
+      "climate": 80,
+      "housing": 55,
+      "greenery": 60
+    },
+    "description": "汕头是潮汕文化的腹地。"
+  },
+  {
+    "name": "中山",
+    "province": "广东",
+    "tags": [
+      "传统型",
+      "文化型",
+      "休闲型"
+    ],
+    "keywords": [
+      "伟人故里",
+      "花木之城",
+      "岭南文化"
+    ],
+    "scores": {
+      "pace": 42,
+      "food": 75,
+      "history": 70,
+      "tech": 55,
+      "nature": 62,
+      "nightlife": 52,
+      "shopping": 60,
+      "climate": 80,
+      "housing": 50,
+      "greenery": 68
+    },
+    "description": "中山是孙中山先生的故乡。"
+  },
+  {
+    "name": "惠州",
+    "province": "广东",
+    "tags": [
+      "自然型",
+      "休闲型",
+      "精致型"
+    ],
+    "keywords": [
+      "东方夏威夷",
+      "西湖美景",
+      "宜居城市"
+    ],
+    "scores": {
+      "pace": 35,
+      "food": 75,
+      "history": 70,
+      "tech": 55,
+      "nature": 85,
+      "nightlife": 50,
+      "shopping": 58,
+      "climate": 80,
+      "housing": 52,
+      "greenery": 80
+    },
+    "description": "惠州拥有中国最美的城市西湖之一。"
+  },
+  {
+    "name": "佛山",
+    "province": "广东",
+    "tags": [
+      "传统型",
+      "美食型",
+      "工业型"
+    ],
+    "keywords": [
+      "武术之乡",
+      "制造业重镇",
+      "岭南文化"
+    ],
+    "scores": {
+      "pace": 70,
+      "food": 88,
+      "history": 78,
+      "tech": 65,
+      "nature": 45,
+      "nightlife": 65,
+      "shopping": 72,
+      "climate": 80,
+      "housing": 35,
+      "greenery": 58
+    },
+    "description": "武术之乡，制造业重镇。"
+  },
+  {
+    "name": "东莞",
+    "province": "广东",
+    "tags": [
+      "商业型",
+      "务实型",
+      "移民型"
+    ],
+    "keywords": [
+      "制造业",
+      "莞式服务",
+      "外来务工城市"
+    ],
+    "scores": {
+      "pace": 85,
+      "food": 78,
+      "history": 45,
+      "tech": 72,
+      "nature": 40,
+      "nightlife": 70,
+      "shopping": 70,
+      "climate": 80,
+      "housing": 40,
+      "greenery": 52
+    },
+    "description": "制造业重镇，多元移民城市。"
+  },
+  {
+    "name": "江门",
+    "province": "广东",
+    "tags": [
+      "传统型",
+      "侨乡型",
+      "休闲型"
+    ],
+    "keywords": [
+      "侨乡文化",
+      "开平碉楼",
+      "粤西风情"
+    ],
+    "scores": {
+      "pace": 30,
+      "food": 80,
+      "history": 72,
+      "tech": 40,
+      "nature": 65,
+      "nightlife": 48,
+      "shopping": 52,
+      "climate": 82,
+      "housing": 60,
+      "greenery": 68
+    },
+    "description": "华侨之乡，开平碉楼世界遗产。"
+  },
+  {
+    "name": "芜湖",
+    "province": "安徽",
+    "tags": [
+      "文艺型",
+      "科技型",
+      "发展型"
+    ],
+    "keywords": [
+      "小上海",
+      "奇瑞汽车",
+      "长三角新贵"
+    ],
+    "scores": {
+      "pace": 60,
+      "food": 70,
+      "history": 68,
+      "tech": 62,
+      "nature": 58,
+      "nightlife": 55,
+      "shopping": 60,
+      "climate": 55,
+      "housing": 55,
+      "greenery": 58
+    },
+    "description": "长江城市，小上海之称。"
+  },
+  {
+    "name": "赣州",
+    "province": "江西",
+    "tags": [
+      "历史型",
+      "自然型",
+      "传统型"
+    ],
+    "keywords": [
+      "宋城博物馆",
+      "脐橙之乡",
+      "客家文化"
+    ],
+    "scores": {
+      "pace": 35,
+      "food": 75,
+      "history": 82,
+      "tech": 38,
+      "nature": 72,
+      "nightlife": 42,
+      "shopping": 48,
+      "climate": 65,
+      "housing": 72,
+      "greenery": 72
+    },
+    "description": "宋城博物馆，客家文化重镇。"
+  },
+  {
+    "name": "舟山",
+    "province": "浙江",
+    "tags": [
+      "自然型",
+      "美食型",
+      "休闲型"
+    ],
+    "keywords": [
+      "东海明珠",
+      "普陀山",
+      "海鲜圣地"
+    ],
+    "scores": {
+      "pace": 20,
+      "food": 88,
+      "history": 65,
+      "tech": 38,
+      "nature": 92,
+      "nightlife": 42,
+      "shopping": 48,
+      "climate": 60,
+      "housing": 55,
+      "greenery": 80
+    },
+    "description": "东海明珠，普陀圣地。"
+  },
+  {
+    "name": "丽水",
+    "province": "浙江",
+    "tags": [
+      "自然型",
+      "躺平型",
+      "文艺型"
+    ],
+    "keywords": [
+      "秀山丽水",
+      "摄影圣地",
+      "原生态"
+    ],
+    "scores": {
+      "pace": 10,
+      "food": 68,
+      "history": 65,
+      "tech": 30,
+      "nature": 95,
+      "nightlife": 30,
+      "shopping": 40,
+      "climate": 65,
+      "housing": 78,
+      "greenery": 95
+    },
+    "description": "秀山丽水，摄影天堂。"
+  },
+  {
+    "name": "台州",
+    "province": "浙江",
+    "tags": [
+      "商业型",
+      "务实型",
+      "自然型"
+    ],
+    "keywords": [
+      "民营经济",
+      "山海城市",
+      "硬核台州"
+    ],
+    "scores": {
+      "pace": 70,
+      "food": 75,
+      "history": 68,
+      "tech": 62,
+      "nature": 75,
+      "nightlife": 52,
+      "shopping": 65,
+      "climate": 62,
+      "housing": 45,
+      "greenery": 68
+    },
+    "description": "民营经济硬汉，山海城市。"
+  },
+  {
+    "name": "金华",
+    "province": "浙江",
+    "tags": [
+      "传统型",
+      "美食型",
+      "务实型"
+    ],
+    "keywords": [
+      "义乌近邻",
+      "火腿之乡",
+      "婺文化"
+    ],
+    "scores": {
+      "pace": 55,
+      "food": 78,
+      "history": 75,
+      "tech": 55,
+      "nature": 60,
+      "nightlife": 50,
+      "shopping": 68,
+      "climate": 58,
+      "housing": 52,
+      "greenery": 60
+    },
+    "description": "义乌近邻，金华火腿发源地。"
+  },
+  {
+    "name": "衢州",
+    "province": "浙江",
+    "tags": [
+      "自然型",
+      "传统型",
+      "文化型"
+    ],
+    "keywords": [
+      "孔子世家",
+      "钱江源头",
+      "南孔圣地"
+    ],
+    "scores": {
+      "pace": 25,
+      "food": 70,
+      "history": 82,
+      "tech": 38,
+      "nature": 80,
+      "nightlife": 35,
+      "shopping": 45,
+      "climate": 60,
+      "housing": 72,
+      "greenery": 80
+    },
+    "description": "南孔圣地，儒学文化传承地。"
+  },
+  {
+    "name": "柳州",
+    "province": "广西",
+    "tags": [
+      "美食型",
+      "工业型",
+      "个性型"
+    ],
+    "keywords": [
+      "螺蛳粉发源地",
+      "工业城市",
+      "奇特地貌"
+    ],
+    "scores": {
+      "pace": 55,
+      "food": 92,
+      "history": 65,
+      "tech": 52,
+      "nature": 70,
+      "nightlife": 62,
+      "shopping": 55,
+      "climate": 75,
+      "housing": 65,
+      "greenery": 72
+    },
+    "description": "螺蛳粉故乡，工业重镇。"
+  },
+  {
+    "name": "泸州",
+    "province": "四川",
+    "tags": [
+      "美食型",
+      "传统型",
+      "自然型"
+    ],
+    "keywords": [
+      "酒城",
+      "长江之滨",
+      "川南门户"
+    ],
+    "scores": {
+      "pace": 30,
+      "food": 85,
+      "history": 72,
+      "tech": 35,
+      "nature": 68,
+      "nightlife": 55,
+      "shopping": 48,
+      "climate": 65,
+      "housing": 72,
+      "greenery": 65
+    },
+    "description": "中国酒城，长江之滨。"
+  },
+  {
+    "name": "绵阳",
+    "province": "四川",
+    "tags": [
+      "科技型",
+      "文化型",
+      "休闲型"
+    ],
+    "keywords": [
+      "科技城",
+      "李白故里",
+      "川北明珠"
+    ],
+    "scores": {
+      "pace": 40,
+      "food": 82,
+      "history": 75,
+      "tech": 78,
+      "nature": 62,
+      "nightlife": 55,
+      "shopping": 55,
+      "climate": 62,
+      "housing": 65,
+      "greenery": 62
+    },
+    "description": "中国科技城，李白故里。"
+  },
+  {
+    "name": "乐山",
+    "province": "四川",
+    "tags": [
+      "自然型",
+      "历史型",
+      "文艺型"
+    ],
+    "keywords": [
+      "乐山大佛",
+      "峨眉山",
+      "佛教文化"
+    ],
+    "scores": {
+      "pace": 20,
+      "food": 85,
+      "history": 85,
+      "tech": 28,
+      "nature": 90,
+      "nightlife": 42,
+      "shopping": 45,
+      "climate": 65,
+      "housing": 72,
+      "greenery": 85
+    },
+    "description": "世界遗产宝地，乐山大佛与峨眉山。"
+  },
+  {
+    "name": "都江堰",
+    "province": "四川",
+    "tags": [
+      "自然型",
+      "历史型",
+      "休闲型"
+    ],
+    "keywords": [
+      "都江堰水利",
+      "熊猫基地近邻",
+      "川西门户"
+    ],
+    "scores": {
+      "pace": 15,
+      "food": 80,
+      "history": 88,
+      "tech": 25,
+      "nature": 90,
+      "nightlife": 38,
+      "shopping": 42,
+      "climate": 65,
+      "housing": 75,
+      "greenery": 88
+    },
+    "description": "都江堰世界遗产，大熊猫近邻。"
+  },
+  {
+    "name": "莆田",
+    "province": "福建",
+    "tags": [
+      "传统型",
+      "美食型",
+      "文化型"
+    ],
+    "keywords": [
+      "妈祖圣地",
+      "莆仙文化",
+      "荔枝"
+    ],
+    "scores": {
+      "pace": 40,
+      "food": 80,
+      "history": 82,
+      "tech": 42,
+      "nature": 58,
+      "nightlife": 48,
+      "shopping": 52,
+      "climate": 72,
+      "housing": 45,
+      "greenery": 60
+    },
+    "description": "妈祖信仰发源地，莆仙文化独特。传统节日民俗丰富，荔枝飘香，适合热爱传统民俗的你。"
+  },
+  {
+    "name": "漳州",
+    "province": "福建",
+    "tags": [
+      "自然型",
+      "传统型",
+      "休闲型"
+    ],
+    "keywords": [
+      "水仙花乡",
+      "土楼近邻",
+      "慢生活"
+    ],
+    "scores": {
+      "pace": 25,
+      "food": 78,
+      "history": 72,
+      "tech": 38,
+      "nature": 78,
+      "nightlife": 42,
+      "shopping": 48,
+      "climate": 75,
+      "housing": 65,
+      "greenery": 78
+    },
+    "description": "水仙花之乡，土楼文化近邻。生活节奏舒缓，气候温暖，适合追求田园慢生活的你。"
+  },
+  {
+    "name": "潍坊",
+    "province": "山东",
+    "tags": [
+      "传统型",
+      "文化型",
+      "务实型"
+    ],
+    "keywords": [
+      "风筝之都",
+      "民俗文化",
+      "山东传统"
+    ],
+    "scores": {
+      "pace": 45,
+      "food": 75,
+      "history": 75,
+      "tech": 50,
+      "nature": 42,
+      "nightlife": 48,
+      "shopping": 52,
+      "climate": 35,
+      "housing": 65,
+      "greenery": 42
+    },
+    "description": "风筝之都，世界风筝节举办地。传统文化浓郁，生活朴实，适合务实传统的你。"
+  },
+  {
+    "name": "临沂",
+    "province": "山东",
+    "tags": [
+      "历史型",
+      "商业型",
+      "务实型"
+    ],
+    "keywords": [
+      "红色文化",
+      "商贸名城",
+      "书圣故里"
+    ],
+    "scores": {
+      "pace": 60,
+      "food": 78,
+      "history": 80,
+      "tech": 48,
+      "nature": 48,
+      "nightlife": 52,
+      "shopping": 58,
+      "climate": 35,
+      "housing": 65,
+      "greenery": 42
+    },
+    "description": "书圣王羲之故里，红色文化名城。商贸发达，沂蒙精神传承，适合务实踏实的你。"
+  },
+  {
+    "name": "南通",
+    "province": "江苏",
+    "tags": [
+      "传统型",
+      "商业型",
+      "精致型"
+    ],
+    "keywords": [
+      "江海之城",
+      "近代工业",
+      "张謇文化"
+    ],
+    "scores": {
+      "pace": 55,
+      "food": 72,
+      "history": 75,
+      "tech": 58,
+      "nature": 58,
+      "nightlife": 50,
+      "shopping": 62,
+      "climate": 55,
+      "housing": 48,
+      "greenery": 62
+    },
+    "description": "江海交汇之城，张謇实业精神发源地。历史文化厚重，适合务实追求传统生活的你。"
+  },
+  {
+    "name": "徐州",
+    "province": "江苏",
+    "tags": [
+      "历史型",
+      "传统型",
+      "务实型"
+    ],
+    "keywords": [
+      "汉文化发源",
+      "彭城古都",
+      "苏北中心"
+    ],
+    "scores": {
+      "pace": 55,
+      "food": 75,
+      "history": 88,
+      "tech": 50,
+      "nature": 48,
+      "nightlife": 55,
+      "shopping": 58,
+      "climate": 38,
+      "housing": 58,
+      "greenery": 42
+    },
+    "description": "汉文化发源地，彭城古都。历史积淀深厚，适合热爱汉文化历史的务实之人。"
+  },
+  {
+    "name": "唐山",
+    "province": "河北",
+    "tags": [
+      "工业型",
+      "传统型",
+      "务实型"
+    ],
+    "keywords": [
+      "曹妃甸",
+      "北方工业",
+      "抗震精神"
+    ],
+    "scores": {
+      "pace": 60,
+      "food": 75,
+      "history": 65,
+      "tech": 55,
+      "nature": 45,
+      "nightlife": 50,
+      "shopping": 55,
+      "climate": 28,
+      "housing": 60,
+      "greenery": 40
+    },
+    "description": "北方工业重镇，抗震英雄城市。海鲜丰富，生活务实，适合踏实奋斗的你。"
+  },
+  {
+    "name": "石家庄",
+    "province": "河北",
+    "tags": [
+      "传统型",
+      "务实型",
+      "发展型"
+    ],
+    "keywords": [
+      "华北重镇",
+      "医药之都",
+      "直隶文化"
+    ],
+    "scores": {
+      "pace": 65,
+      "food": 75,
+      "history": 70,
+      "tech": 55,
+      "nature": 35,
+      "nightlife": 55,
+      "shopping": 60,
+      "climate": 30,
+      "housing": 55,
+      "greenery": 35
+    },
+    "description": "华北重镇，医药工业发达。交通便利，生活成本适中，适合务实稳健的你。"
+  },
+  {
+    "name": "保定",
+    "province": "河北",
+    "tags": [
+      "历史型",
+      "传统型",
+      "文化型"
+    ],
+    "keywords": [
+      "直隶总督府",
+      "莲池书院",
+      "面食文化"
+    ],
+    "scores": {
+      "pace": 45,
+      "food": 75,
+      "history": 85,
+      "tech": 45,
+      "nature": 42,
+      "nightlife": 48,
+      "shopping": 52,
+      "climate": 30,
+      "housing": 65,
+      "greenery": 40
+    },
+    "description": "直隶文化名城，保定驴肉火烧。历史底蕴深厚，大学城氛围浓，适合热爱历史文化的你。"
+  },
+  {
+    "name": "秦皇岛",
+    "province": "河北",
+    "tags": [
+      "自然型",
+      "休闲型",
+      "度假型"
+    ],
+    "keywords": [
+      "渤海明珠",
+      "避暑之地",
+      "长城入海"
+    ],
+    "scores": {
+      "pace": 20,
+      "food": 75,
+      "history": 68,
+      "tech": 35,
+      "nature": 88,
+      "nightlife": 45,
+      "shopping": 50,
+      "climate": 38,
+      "housing": 62,
+      "greenery": 68
+    },
+    "description": "渤海明珠，长城入海处。北戴河避暑，海鲜鲜美，适合热爱海滨与历史的你。"
+  },
+  {
+    "name": "廊坊",
+    "province": "河北",
+    "tags": [
+      "务实型",
+      "商业型",
+      "京畿型"
+    ],
+    "keywords": [
+      "京畿要地",
+      "京东近郊",
+      "电商物流"
+    ],
+    "scores": {
+      "pace": 70,
+      "food": 68,
+      "history": 55,
+      "tech": 62,
+      "nature": 35,
+      "nightlife": 50,
+      "shopping": 60,
+      "climate": 28,
+      "housing": 42,
+      "greenery": 38
+    },
+    "description": "紧邻北京，京畿要地。电商物流发达，适合追求首都周边发展机遇的你。"
+  },
+  {
+    "name": "湘潭",
+    "province": "湖南",
+    "tags": [
+      "历史型",
+      "文化型",
+      "务实型"
+    ],
+    "keywords": [
+      "伟人故里",
+      "湘莲之乡",
+      "湖湘文化"
+    ],
+    "scores": {
+      "pace": 45,
+      "food": 82,
+      "history": 80,
+      "tech": 48,
+      "nature": 50,
+      "nightlife": 55,
+      "shopping": 50,
+      "climate": 60,
+      "housing": 65,
+      "greenery": 52
+    },
+    "description": "伟人故里，湘莲之乡。湖湘文化深厚，生活成本低，适合热爱历史与简单生活的你。"
+  },
+  {
+    "name": "株洲",
+    "province": "湖南",
+    "tags": [
+      "工业型",
+      "务实型",
+      "发展型"
+    ],
+    "keywords": [
+      "中国动力谷",
+      "高铁产业",
+      "工业重镇"
+    ],
+    "scores": {
+      "pace": 65,
+      "food": 82,
+      "history": 60,
+      "tech": 72,
+      "nature": 48,
+      "nightlife": 55,
+      "shopping": 55,
+      "climate": 60,
+      "housing": 60,
+      "greenery": 50
+    },
+    "description": "中国动力谷，高铁产业发源地。工业技术雄厚，适合追求科技工业发展的你。"
+  },
+  {
+    "name": "长株潭",
+    "province": "湖南",
+    "tags": [
+      "科技型",
+      "文化型",
+      "发展型"
+    ],
+    "keywords": [
+      "中部崛起",
+      "工程机械",
+      "湖湘文化"
+    ],
+    "scores": {
+      "pace": 70,
+      "food": 88,
+      "history": 68,
+      "tech": 72,
+      "nature": 55,
+      "nightlife": 72,
+      "shopping": 65,
+      "climate": 60,
+      "housing": 55,
+      "greenery": 58
+    },
+    "description": "中部崛起核心，工程机械重镇。湖湘文化独特，辣味十足，适合有事业抱负的你。"
+  },
+  {
+    "name": "香港",
+    "province": "香港",
+    "tags": [
+      "国际型",
+      "金融型",
+      "多元型"
+    ],
+    "keywords": [
+      "东方之珠",
+      "国际金融中心",
+      "购物天堂"
+    ],
+    "scores": {
+      "pace": 95,
+      "food": 85,
+      "history": 70,
+      "tech": 85,
+      "nature": 40,
+      "nightlife": 95,
+      "shopping": 100,
+      "climate": 80,
+      "housing": 5,
+      "greenery": 50
+    },
+    "description": "东方之珠，国际金融中心。中西文化交融，购物天堂，适合追求国际化生活的你。"
+  }
+]
