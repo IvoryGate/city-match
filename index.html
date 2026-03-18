@@ -7,7 +7,25 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- 中文字体 -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons 图标（本地） -->
+    <link rel="stylesheet" href="assets/phosphor-icons.css">
     <style>
+        /* 图标样式 */
+        .icon {
+            font-family: 'Phosphor' !important;
+            font-style: normal;
+            font-weight: normal;
+            font-variant: normal;
+            text-transform: none;
+            line-height: 1;
+            vertical-align: middle;
+            display: inline-block;
+            font-size: 1.2em;
+        }
+        .icon-lg { font-size: 1.5em; }
+        .icon-xl { font-size: 2em; }
+        .icon-2xl { font-size: 3em; }
+        .icon-3xl { font-size: 4em; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
             --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
@@ -428,256 +446,6 @@
             z-index: 1;
         }
         
-        /* ===== Phase 4: 增值功能 ===== */
-        
-        /* 分享卡片 */
-        .share-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(5px);
-            z-index: 1000;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .share-modal.active {
-            display: flex;
-        }
-        .share-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 20px;
-            padding: 40px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            color: white;
-            position: relative;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        .share-card-canvas {
-            background: white;
-            border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 20px;
-        }
-        .share-card-city {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #764ba2;
-            margin-bottom: 10px;
-        }
-        .share-card-match {
-            font-size: 1.2rem;
-            color: #667eea;
-            margin-bottom: 20px;
-        }
-        .share-card-tags {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-        .share-card-tag {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-        .share-card-qr {
-            width: 120px;
-            height: 120px;
-            background: white;
-            border-radius: 12px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            color: #666;
-        }
-        .share-close {
-            position: absolute;
-            top: -40px;
-            right: 0;
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-        }
-        .share-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        .share-btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-        }
-        .share-btn.primary {
-            background: white;
-            color: #764ba2;
-            font-weight: 600;
-        }
-        .share-btn.secondary {
-            background: rgba(255,255,255,0.2);
-            color: white;
-        }
-        .share-btn:hover {
-            transform: translateY(-2px);
-        }
-        
-        /* 收藏按钮 */
-        .favorite-btn {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: rgba(255,255,255,0.2);
-            border: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.4rem;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .favorite-btn:hover {
-            background: rgba(255,255,255,0.3);
-            transform: scale(1.1);
-        }
-        .favorite-btn.active {
-            background: #ff6b6b;
-        }
-        
-        /* 收藏列表 */
-        .favorites-section {
-            margin-top: 30px;
-            padding: 20px;
-            background: rgba(255,255,255,0.5);
-            border-radius: 16px;
-        }
-        .favorites-title {
-            font-size: 1rem;
-            color: #2d3748;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .favorites-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .favorite-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            background: white;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .favorite-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        .favorite-item-name {
-            font-weight: 600;
-            color: #2d3748;
-        }
-        .favorite-item-match {
-            color: #764ba2;
-            font-weight: 600;
-        }
-        .favorite-delete {
-            background: none;
-            border: none;
-            color: #fc8181;
-            cursor: pointer;
-            padding: 4px 8px;
-            font-size: 1.1rem;
-        }
-        
-        /* 调整维度面板 */
-        .adjust-panel {
-            background: rgba(255,255,255,0.9);
-            border-radius: 16px;
-            padding: 20px;
-            margin-top: 20px;
-            border: 1px solid rgba(102,126,234,0.2);
-        }
-        .adjust-title {
-            font-size: 1rem;
-            color: #2d3748;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-        .adjust-dimensions {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-        .adjust-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .adjust-item label {
-            font-size: 0.85rem;
-            color: #4a5568;
-            width: 60px;
-        }
-        .adjust-slider {
-            flex: 1;
-            height: 6px;
-            -webkit-appearance: none;
-            appearance: none;
-            background: rgba(102,126,234,0.2);
-            border-radius: 3px;
-            outline: none;
-        }
-        .adjust-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(102,126,234,0.4);
-        }
-        .adjust-value {
-            width: 35px;
-            text-align: right;
-            font-size: 0.85rem;
-            color: #764ba2;
-            font-weight: 600;
-        }
-        .adjust-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        
         /* ===== Phase 3: 结果页增强 ===== */
         
         /* 个性化推荐理由 */
@@ -782,18 +550,11 @@
             border-radius: 4px;
             position: relative;
             transition: width 1s ease;
-        }
-        .dimension-fill.user {
             background: linear-gradient(90deg, #667eea, #764ba2);
         }
-        .dimension-fill.city {
-            background: linear-gradient(90deg, #f093fb, #f5576c);
-            margin-top: 2px;
-            height: 6px;
-        }
         .dimension-value {
-            width: 35px;
-            margin-left: 8px;
+            width: auto;
+            margin-left: 10px;
             color: #4a5568;
             font-weight: 500;
         }
@@ -916,7 +677,9 @@
     <div class="container">
         <!-- 首页 -->
         <div class="page home-page active" id="homePage">
-            <div class="home-icon">🏙️</div>
+            <div class="home-icon">
+                <i class="icon icon-3xl ph-fill ph-buildings"></i>
+            </div>
             <h1 class="home-title">测测你适合哪座城市</h1>
             <div class="city-silhouette"></div>
             <p class="home-subtitle">
@@ -924,10 +687,18 @@
                 从 <strong>98</strong> 座城市中找到最适合你的灵魂栖息地
             </p>
             <div class="feature-tags">
-                <span class="feature-tag">🕐 生活节奏</span>
-                <span class="feature-tag">🍜 美食文化</span>
-                <span class="feature-tag">🏛️ 历史底蕴</span>
-                <span class="feature-tag">🌿 自然环境</span>
+                <span class="feature-tag">
+                    <i class="icon ph ph-clock"></i> 生活节奏
+                </span>
+                <span class="feature-tag">
+                    <i class="icon ph ph-cooking-pot"></i> 美食文化
+                </span>
+                <span class="feature-tag">
+                    <i class="icon ph ph-building"></i> 历史底蕴
+                </span>
+                <span class="feature-tag">
+                    <i class="icon ph ph-plant"></i> 自然环境
+                </span>
             </div>
             <button class="start-btn" id="startBtn" onclick="startQuiz()">
                 <span id="btnText">开始测试</span>
@@ -942,7 +713,9 @@
             <div class="question-container">
                 <div class="question-slide" id="questionSlide">
                     <div class="question-category" id="questionCategory">
-                        <span class="category-icon" id="categoryIcon">🕐</span>
+                        <span class="category-icon" id="categoryIcon">
+                            <i class="icon icon-lg ph ph-clock"></i>
+                        </span>
                         <span class="category-text" id="categoryText">生活节奏</span>
                     </div>
                     <div class="question-num" id="questionNum">问题 1/50</div>
@@ -954,7 +727,9 @@
         
         <!-- 结果页 -->
         <div class="page result-page" id="resultPage">
-            <div class="result-title">🎉 你的灵魂城市是</div>
+            <div class="result-title">
+                <i class="icon icon-xl ph-fill ph-confetti"></i> 你的灵魂城市是
+            </div>
             
             <!-- 城市切换器 -->
             <div class="city-switcher" id="citySwitcher"></div>
@@ -968,7 +743,7 @@
             
             <!-- 个性化推荐理由 -->
             <div class="recommendation" id="recommendationBox" style="display: none;">
-                <div class="recommendation-title">💡 为什么推荐这座城市</div>
+                <div class="recommendation-title"><i class="icon ph-fill ph-lightbulb"></i> 为什么推荐这座城市</div>
                 <div class="recommendation-text" id="recommendationText"></div>
             </div>
             
@@ -978,57 +753,12 @@
             
             <!-- 维度对比 -->
             <div class="dimension-comparison" id="dimensionComparison">
-                <h4>📊 维度匹配详情</h4>
+                <h4><i class="icon ph-fill ph-chart-bar"></i> 维度匹配详情</h4>
                 <div id="dimensionBars"></div>
             </div>
             
-            <!-- 操作按钮组 -->
-            <div style="display: flex; gap: 12px; margin-top: 20px;">
-                <button class="restart-btn" onclick="restartQuiz()" style="flex: 1;">🔄 再测一次</button>
-                <button class="restart-btn" onclick="showShareModal()" style="flex: 1; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">📤 分享结果</button>
-            </div>
-            
-            <!-- 收藏列表 -->
-            <div class="favorites-section" id="favoritesSection" style="display: none;">
-                <div class="favorites-title">⭐ 我的收藏</div>
-                <div class="favorites-list" id="favoritesList"></div>
-            </div>
-            
-            <!-- 调整维度面板 -->
-            <div class="adjust-panel" id="adjustPanel" style="display: none;">
-                <div class="adjust-title">🎛️ 调整维度重新匹配</div>
-                <div class="adjust-dimensions" id="adjustDimensions"></div>
-                <div class="adjust-actions">
-                    <button class="restart-btn" onclick="recalculateWithAdjustments()" style="flex: 1; padding: 10px; font-size: 0.95rem;">🔄 重新计算</button>
-                    <button class="restart-btn" onclick="toggleAdjustPanel()" style="flex: 1; padding: 10px; font-size: 0.95rem; background: #718096;">✕ 收起</button>
-                </div>
-            </div>
-            <button class="restart-btn" onclick="toggleAdjustPanel()" id="showAdjustBtn" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">🎛️ 调整维度</button>
-        </div>
-    </div>
-    
-    <!-- 分享弹窗 -->
-    <div class="share-modal" id="shareModal">
-        <div class="share-card">
-            <button class="share-close" onclick="closeShareModal()">✕</button>
-            <div class="share-card-canvas" id="shareCardCanvas">
-                <div class="share-card-city" id="shareCityName">成都</div>
-                <div class="share-card-match" id="shareCityMatch">匹配度 92%</div>
-                <div class="share-card-tags" id="shareCityTags">
-                    <span class="share-card-tag">躺平型</span>
-                    <span class="share-card-tag">社交型</span>
-                </div>
-                <div class="share-card-qr">
-                    <div style="text-align: center;">
-                        <div style="font-size: 2rem;">📱</div>
-                        <div style="font-size: 0.7rem; margin-top: 5px;">扫码测测<br>你的城市</div>
-                    </div>
-                </div>
-            </div>
-            <div class="share-buttons">
-                <button class="share-btn primary" onclick="downloadShareCard()">💾 保存图片</button>
-                <button class="share-btn secondary" onclick="copyShareText()">📋 复制文字</button>
-            </div>
+            <!-- 操作按钮 -->
+            <button class="restart-btn" onclick="restartQuiz()" style="margin-top: 20px;"><i class="icon ph-fill ph-arrows-clockwise"></i> 再测一次</button>
         </div>
     </div>
 
@@ -1037,6 +767,8 @@
         let questions = [];
         let cities = [];
         let currentQuestion = 0;
+        let currentCityIndex = 0;
+        let currentResults = [];
         let userScores = {
             pace: 50, food: 50, history: 50, tech: 50, nature: 50,
             nightlife: 50, shopping: 50, climate: 50, housing: 50, greenery: 50
@@ -1092,25 +824,25 @@
             showQuestion(0);
         }
         
-        // ===== 题目分类映射 =====
+        // ===== 题目分类映射（Phosphor图标） =====
         const categoryMap = {
-            'pace': { icon: '🕐', text: '生活节奏' },
-            'food': { icon: '🍜', text: '美食文化' },
-            'history': { icon: '🏛️', text: '历史底蕴' },
-            'tech': { icon: '💻', text: '科技创新' },
-            'nature': { icon: '🌿', text: '自然环境' },
-            'nightlife': { icon: '🌙', text: '夜生活' },
-            'shopping': { icon: '🛍️', text: '购物消费' },
-            'climate': { icon: '🌤️', text: '气候偏好' },
-            'housing': { icon: '🏠', text: '居住成本' },
-            'greenery': { icon: '🌳', text: '城市绿化' }
+            'pace': { icon: 'clock', text: '生活节奏' },
+            'food': { icon: 'cooking-pot', text: '美食文化' },
+            'history': { icon: 'building', text: '历史底蕴' },
+            'tech': { icon: 'cpu', text: '科技创新' },
+            'nature': { icon: 'plant', text: '自然环境' },
+            'nightlife': { icon: 'moon', text: '夜生活' },
+            'shopping': { icon: 'shopping-bag', text: '购物消费' },
+            'climate': { icon: 'sun', text: '气候偏好' },
+            'housing': { icon: 'house', text: '居住成本' },
+            'greenery': { icon: 'leaf', text: '城市绿化' }
         };
         
         // ===== 获取题目分类 =====
         function getQuestionCategory(question) {
             // 根据题目内容或选项权重判断分类
-            if (question.options && question.options[0] && question.options[0].weight) {
-                const weights = question.options[0].weight;
+            if (question.options && question.options[0] && question.options[0].weights) {
+                const weights = question.options[0].weights;
                 const dims = Object.keys(weights);
                 // 找到权重最大的维度
                 let maxDim = dims[0];
@@ -1121,9 +853,9 @@
                         maxDim = dim;
                     }
                 });
-                return categoryMap[maxDim] || { icon: '📋', text: '综合' };
+                return categoryMap[maxDim] || { icon: 'clipboard', text: '综合' };
             }
-            return { icon: '📋', text: '综合' };
+            return { icon: 'clipboard-text', text: '综合' };
         }
         
         // ===== 显示题目 =====
@@ -1133,7 +865,7 @@
             const category = getQuestionCategory(q);
             
             // 更新分类图标
-            document.getElementById('categoryIcon').textContent = category.icon;
+            document.getElementById('categoryIcon').innerHTML = `<i class="icon icon-lg ph ph-${category.icon}"></i>`;
             document.getElementById('categoryText').textContent = category.text;
             
             document.getElementById('progressFill').style.width = progress + '%';
@@ -1196,15 +928,18 @@
             // 延迟后跳转（让用户看到选中效果）
             setTimeout(() => {
                 const q = questions[currentQuestion];
-                const weights = q.options[optionIndex].weight;
+                const weights = q.options[optionIndex].weights;
                 
                 // 应用权重到各维度
-                for (let dim in weights) {
-                    if (userScores.hasOwnProperty(dim)) {
-                        userScores[dim] += weights[dim];
-                        // 限制在 0-100 范围内
-                        userScores[dim] = Math.max(0, Math.min(100, userScores[dim]));
+                if (weights) {
+                    for (let dim in weights) {
+                        if (userScores.hasOwnProperty(dim)) {
+                            userScores[dim] += weights[dim];
+                            // 限制在 0-100 范围内
+                            userScores[dim] = Math.max(0, Math.min(100, userScores[dim]));
+                        }
                     }
+                    console.log(`Q${currentQuestion + 1} 选择后:`, JSON.stringify(userScores));
                 }
                 
                 // 下一题或显示结果
@@ -1218,34 +953,102 @@
                         showQuestion(currentQuestion, 'next');
                     }, 300);
                 } else {
+                    // 调试：打印用户得分
+                    console.log('用户最终得分:', JSON.stringify(userScores, null, 2));
                     calculateResult();
                 }
             }, 300);
         }
         
-        // ===== 计算结果 =====
+        // ===== 计算结果（第四代匹配算法 - 简化高效版）=====
         function calculateResult() {
-            // 计算每个城市的匹配度（欧氏距离的倒数）
+            const dimensions = ['pace', 'food', 'history', 'tech', 'nature', 'nightlife', 'shopping', 'climate', 'housing', 'greenery'];
+            
             const results = cities.map(city => {
-                let sumSquaredDiff = 0;
-                const dimensions = ['pace', 'food', 'history', 'tech', 'nature', 'nightlife', 'shopping', 'climate', 'housing', 'greenery'];
+                let weightedDiffSum = 0;
+                let totalWeight = 0;
+                let directionMatches = 0; // 方向一致的数量
+                let directionTotal = 0;   // 有偏好的维度数
                 
                 dimensions.forEach(dim => {
-                    const diff = userScores[dim] - city.scores[dim];
-                    sumSquaredDiff += diff * diff;
+                    const userScore = userScores[dim];
+                    const cityScore = city.scores[dim];
+                    
+                    // 计算用户偏好强度（偏离50的程度）
+                    const userDeviation = Math.abs(userScore - 50);
+                    const weight = 1 + userDeviation / 25; // 权重 1-3，偏离越大权重越高
+                    
+                    // 方向一致性检查
+                    const userPrefersHigh = userScore > 50;
+                    const cityIsHigh = cityScore > 50;
+                    const directionMatch = userPrefersHigh === cityIsHigh || userDeviation < 10;
+                    
+                    if (userDeviation >= 10) {
+                        directionTotal++;
+                        if (directionMatch) directionMatches++;
+                    }
+                    
+                    // 计算差异（考虑方向）
+                    // 如果用户喜欢高，城市分数高是好的；如果喜欢低，城市分数低是好的
+                    let adjustedDiff;
+                    if (userDeviation < 5) {
+                        // 用户无明显偏好，只看绝对接近度
+                        adjustedDiff = Math.abs(userScore - cityScore);
+                    } else if (userPrefersHigh) {
+                        // 用户喜欢高：城市越高越好，但不能太离谱
+                        adjustedDiff = Math.abs(userScore - cityScore);
+                    } else {
+                        // 用户喜欢低：城市越低越好
+                        adjustedDiff = Math.abs(userScore - cityScore);
+                    }
+                    
+                    weightedDiffSum += adjustedDiff * weight;
+                    totalWeight += weight;
                 });
                 
-                const distance = Math.sqrt(sumSquaredDiff);
-                const matchScore = 100 - (distance / Math.sqrt(10 * 10000) * 100); // 归一化到0-100
+                // 基础匹配度（基于加权差异）
+                const avgDiff = weightedDiffSum / totalWeight; // 0-100
+                let matchScore = 100 - avgDiff; // 差异越小，匹配度越高
+                
+                // 方向一致率奖励
+                if (directionTotal > 0) {
+                    const directionRate = directionMatches / directionTotal;
+                    // 方向一致率越高，额外加分越多
+                    matchScore += directionRate * 15; 
+                }
+                
+                // 特色度奖励（避免平均型城市）
+                let cityDistinctiveness = 0;
+                dimensions.forEach(dim => {
+                    cityDistinctiveness += Math.abs(city.scores[dim] - 50);
+                });
+                // 特色度 = 平均偏离度 / 50 (0-1)
+                const distinctiveness = (cityDistinctiveness / dimensions.length) / 50;
+                matchScore += distinctiveness * 8;
+                
+                // 归一化到合理范围 60-98%
+                matchScore = Math.max(60, Math.min(98, Math.round(matchScore)));
                 
                 return {
                     ...city,
-                    matchScore: Math.max(0, Math.round(matchScore))
+                    matchScore: matchScore
                 };
             });
             
-            // 按匹配度排序
-            results.sort((a, b) => b.matchScore - a.matchScore);
+            // 按匹配度排序（分数相同按名字母顺序，确保稳定）
+            results.sort((a, b) => {
+                if (b.matchScore !== a.matchScore) {
+                    return b.matchScore - a.matchScore;
+                }
+                return a.name.localeCompare(b.name, 'zh-CN');
+            });
+            
+            // 调试输出
+            console.log('用户得分:', userScores);
+            console.log('匹配结果Top5:', results.slice(0, 5).map(c => ({name: c.name, score: c.matchScore})));
+            
+            // 存储结果
+            currentResults = results;
             
             // 显示结果
             displayResult(results);
@@ -1255,34 +1058,76 @@
         // 存储当前结果供切换使用
         let currentResults = [];
         
-        // ===== 生成个性化推荐理由 =====
+        // ===== 生成个性化推荐理由（改进版）=====
         function generateRecommendation(city) {
             const dimensions = [
-                { key: 'pace', name: '生活节奏', high: '快节奏', low: '慢节奏' },
-                { key: 'food', name: '美食文化', high: '美食', low: '简单饮食' },
-                { key: 'history', name: '历史底蕴', high: '历史', low: '现代' },
-                { key: 'tech', name: '科技创新', high: '科技', low: '传统' },
-                { key: 'nature', name: '自然环境', high: '自然', low: '都市' },
-                { key: 'nightlife', name: '夜生活', high: '夜生活', low: '安静' },
-                { key: 'shopping', name: '购物消费', high: '购物', low: '节俭' },
-                { key: 'climate', name: '气候', high: '温暖', low: '凉爽' },
-                { key: 'housing', name: '居住成本', high: '高房价', low: '低房价' },
-                { key: 'greenery', name: '绿化', high: '绿化好', low: '城市化' }
+                { key: 'pace', name: '生活节奏', high: '快节奏', low: '慢节奏', highDesc: '充满活力、效率至上', lowDesc: '悠闲舒适、慢享生活' },
+                { key: 'food', name: '美食文化', high: '美食天堂', low: '清淡饮食', highDesc: '美食文化浓厚、餐饮丰富', lowDesc: '饮食清淡、注重健康' },
+                { key: 'history', name: '历史底蕴', high: '历史名城', low: '现代都市', highDesc: '历史悠久、文化底蕴深厚', lowDesc: '现代时尚、充满朝气' },
+                { key: 'tech', name: '科技创新', high: '科技之都', low: '传统宜居', highDesc: '科技发达、创新氛围浓', lowDesc: '传统稳定、生活安逸' },
+                { key: 'nature', name: '自然环境', high: '亲近自然', low: '都市繁华', highDesc: '自然风光优美、生态良好', lowDesc: '都市繁华、便利快捷' },
+                { key: 'nightlife', name: '夜生活', high: '夜生活丰富', low: '宁静安逸', highDesc: '夜生活丰富、娱乐多元', lowDesc: '安静祥和、适合休息' },
+                { key: 'shopping', name: '购物消费', high: '购物天堂', low: '简单生活', highDesc: '商业发达、购物便利', lowDesc: '消费理性、生活简朴' },
+                { key: 'climate', name: '气候', high: '温暖宜人', low: '凉爽舒适', highDesc: '气候温暖、阳光充足', lowDesc: '气候凉爽、四季分明' },
+                { key: 'housing', name: '居住成本', high: '高房价', low: '性价比', highDesc: '房价较高但配套完善', lowDesc: '房价友好、性价比高' },
+                { key: 'greenery', name: '城市绿化', high: '公园城市', low: '紧凑都市', highDesc: '绿化率高、公园众多', lowDesc: '城市紧凑、高效利用' }
             ];
             
-            // 找出匹配度最高的3个维度
-            const matches = dimensions.map(d => ({
-                ...d,
-                diff: Math.abs(userScores[d.key] - city.scores[d.key])
-            })).sort((a, b) => a.diff - b.diff).slice(0, 3);
-            
-            const reasons = matches.map(m => {
-                const userPrefer = userScores[m.key] > 50 ? m.high : m.low;
-                const cityFeature = city.scores[m.key] > 50 ? m.high : m.low;
-                return `${m.name}方面，你偏爱${userPrefer}，而${city.name}正是${cityFeature}的代表`;
+            // 计算用户偏好强度和城市匹配度
+            const dimAnalysis = dimensions.map(d => {
+                const userScore = userScores[d.key];
+                const cityScore = city.scores[d.key];
+                const deviation = Math.abs(userScore - 50); // 偏离中性的程度
+                const matchQuality = 100 - Math.abs(userScore - cityScore); // 匹配质量
+                return {
+                    ...d,
+                    userScore,
+                    cityScore,
+                    deviation, // 用户偏好强度
+                    matchQuality // 匹配质量
+                };
             });
             
-            return `根据你的答题分析，${reasons.join('；')}。这座城市与你的人生追求高度契合，${city.tags.join('、')}的特质将让你的生活更加丰富多彩。`;
+            // 找出用户有明显偏好且城市匹配度高的维度（加权排序）
+            const topMatches = dimAnalysis
+                .map(d => ({
+                    ...d,
+                    weightedScore: d.matchQuality * (0.5 + d.deviation / 100) // 偏好越强权重越高
+                }))
+                .sort((a, b) => b.weightedScore - a.weightedScore)
+                .slice(0, 3);
+            
+            // 生成推荐理由
+            const reasons = topMatches.map(m => {
+                const userPrefer = m.userScore > 50 ? m.highDesc : m.lowDesc;
+                const cityFeature = m.cityScore > 50 ? m.highDesc : m.lowDesc;
+                
+                // 如果用户偏好和城市特征高度一致
+                if ((m.userScore > 60 && m.cityScore > 65) || (m.userScore < 40 && m.cityScore < 35)) {
+                    return `${m.name}上，你追求${userPrefer}，而${m.cityScore > 50 ? m.high : m.low}正是${city.name}的鲜明特色`;
+                }
+                // 如果城市在该维度表现均衡
+                else if (m.cityScore >= 40 && m.cityScore <= 60) {
+                    return `${m.name}方面，${city.name}表现均衡，既能满足你对${userPrefer}的追求，又不会太极端`;
+                }
+                // 其他情况
+                else {
+                    return `${m.name}上，虽然你偏爱${userPrefer}，但${city.name}作为${m.cityScore > 50 ? m.high : m.low}，或许能给你带来新的体验`;
+                }
+            });
+            
+            // 根据匹配度生成不同的结语
+            const highMatchDims = topMatches.filter(m => m.matchQuality > 80).length;
+            let conclusion;
+            if (highMatchDims >= 2) {
+                conclusion = `总的来说，${city.name}与你的生活方式高度契合，${city.tags.slice(0, 2).join('、')}的特质将让你如鱼得水。`;
+            } else if (highMatchDims === 1) {
+                conclusion = `虽然${city.name}在某些方面与你有所差异，但它在${topMatches[0].name}上的优势或许正是你需要的。`;
+            } else {
+                conclusion = `${city.name}的${city.tags.join('、')}特质或许能为你打开新的生活视角。`;
+            }
+            
+            return `${reasons.join('；')}。${conclusion}`;
         }
         
         // ===== 显示结果 =====
@@ -1302,17 +1147,6 @@
             // 显示描述
             document.getElementById('bestCityDesc').textContent = city.description;
             
-            // 添加收藏按钮（如果不存在）
-            const bestMatchCard = document.getElementById('bestMatchCard');
-            if (!document.getElementById('favoriteBtn')) {
-                const favBtn = document.createElement('button');
-                favBtn.id = 'favoriteBtn';
-                favBtn.className = 'favorite-btn';
-                favBtn.onclick = toggleFavorite;
-                bestMatchCard.appendChild(favBtn);
-            }
-            updateFavoriteButton();
-            
             // 生成并显示推荐理由
             const recBox = document.getElementById('recommendationBox');
             const recText = document.getElementById('recommendationText');
@@ -1327,9 +1161,6 @@
             
             // 创建城市切换器
             createCitySwitcher(results, selectedIndex);
-            
-            // 渲染收藏列表
-            renderFavorites();
         }
         
         // ===== 创建城市切换器 =====
@@ -1354,34 +1185,35 @@
             container.innerHTML = '';
             
             const dimensions = [
-                { key: 'pace', name: '节奏', icon: '🕐' },
-                { key: 'food', name: '美食', icon: '🍜' },
-                { key: 'history', name: '历史', icon: '🏛️' },
-                { key: 'tech', name: '科技', icon: '💻' },
-                { key: 'nature', name: '自然', icon: '🌿' },
-                { key: 'nightlife', name: '夜生活', icon: '🌙' },
-                { key: 'shopping', name: '购物', icon: '🛍️' },
-                { key: 'climate', name: '气候', icon: '🌤️' },
-                { key: 'housing', name: '房价', icon: '🏠' },
-                { key: 'greenery', name: '绿化', icon: '🌳' }
+                { key: 'pace', name: '节奏', icon: 'time' },
+                { key: 'food', name: '美食', icon: 'cooking-pot' },
+                { key: 'history', name: '历史', icon: 'building' },
+                { key: 'tech', name: '科技', icon: 'cpu' },
+                { key: 'nature', name: '自然', icon: 'plant' },
+                { key: 'nightlife', name: '夜生活', icon: 'moon' },
+                { key: 'shopping', name: '购物', icon: 'shopping-bag' },
+                { key: 'climate', name: '气候', icon: 'sun' },
+                { key: 'housing', name: '房价', icon: 'house' },
+                { key: 'greenery', name: '绿化', icon: 'leaf' }
             ];
             
             dimensions.forEach((dim, index) => {
                 const userScore = userScores[dim.key];
                 const cityScore = city.scores[dim.key];
                 const diff = Math.abs(userScore - cityScore);
-                const matchColor = diff < 20 ? '#48bb78' : diff < 40 ? '#ed8936' : '#fc8181';
+                
+                // 计算该维度的匹配度（0-100）
+                const matchPercent = Math.max(0, Math.round(100 - diff));
+                const matchColor = matchPercent >= 80 ? '#48bb78' : matchPercent >= 60 ? '#ed8936' : '#fc8181';
                 
                 const bar = document.createElement('div');
                 bar.className = 'dimension-bar';
                 bar.style.animationDelay = `${index * 0.05}s`;
                 bar.innerHTML = `
-                    <span class="dimension-label">${dim.icon} ${dim.name}</span>
+                    <span class="dimension-label"><i class="icon ph ph-${dim.icon}"></i> ${dim.name}</span>
                     <div class="dimension-track">
-                        <div class="dimension-fill user" style="width: ${userScore}%;"></div>
-                        <div class="dimension-fill city" style="width: ${cityScore}%;"></div>
+                        <div class="dimension-fill" style="width: ${matchPercent}%; background: ${matchColor};"></div>
                     </div>
-                    <span class="dimension-value" style="color: ${matchColor};">${Math.round(100 - diff)}%</span>
                 `;
                 container.appendChild(bar);
             });
@@ -1497,190 +1329,6 @@
                 radarChart = null;
             }
             showPage('homePage');
-        }
-        
-        // ===== Phase 4: 分享功能 =====
-        
-        // 显示分享弹窗
-        function showShareModal() {
-            const modal = document.getElementById('shareModal');
-            const city = currentResults[currentCityIndex || 0];
-            
-            document.getElementById('shareCityName').textContent = city.name;
-            document.getElementById('shareCityMatch').textContent = `匹配度 ${city.matchScore}%`;
-            document.getElementById('shareCityTags').innerHTML = city.tags.map(tag => 
-                `<span class="share-card-tag">${tag}</span>`
-            ).join('');
-            
-            modal.classList.add('active');
-        }
-        
-        // 关闭分享弹窗
-        function closeShareModal() {
-            document.getElementById('shareModal').classList.remove('active');
-        }
-        
-        // 下载分享卡片
-        function downloadShareCard() {
-            const canvas = document.getElementById('shareCardCanvas');
-            
-            // 使用 html2canvas 或类似库，这里使用简单方案
-            alert('📱 截图保存方法：\n\n1. 按 F12 打开开发者工具\n2. 按 Ctrl+Shift+P (Mac: Cmd+Shift+P)\n3. 输入 "screenshot" 选择 "Capture node screenshot"\n\n或使用系统截图工具截取卡片区域');
-        }
-        
-        // 复制分享文字
-        function copyShareText() {
-            const city = currentResults[currentCityIndex || 0];
-            const text = `【测测你适合哪座城市】\n\n我的灵魂城市是：${city.name}\n匹配度：${city.matchScore}%\n\n城市标签：${city.tags.join('、')}\n\n${city.description.slice(0, 100)}...\n\n快来测测你的城市：http://localhost:8888`;
-            
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(text).then(() => {
-                    alert('✅ 分享文字已复制到剪贴板！');
-                });
-            } else {
-                alert(text);
-            }
-        }
-        
-        // ===== Phase 4: 收藏功能 =====
-        
-        let favorites = JSON.parse(localStorage.getItem('cityFavorites') || '[]');
-        let currentCityIndex = 0;
-        
-        // 切换收藏状态
-        function toggleFavorite() {
-            const city = currentResults[currentCityIndex];
-            const index = favorites.findIndex(f => f.name === city.name);
-            
-            if (index === -1) {
-                favorites.push({
-                    name: city.name,
-                    province: city.province,
-                    matchScore: city.matchScore,
-                    tags: city.tags,
-                    timestamp: Date.now()
-                });
-                alert('⭐ 已收藏到"我的收藏"');
-            } else {
-                favorites.splice(index, 1);
-                alert('💔 已取消收藏');
-            }
-            
-            localStorage.setItem('cityFavorites', JSON.stringify(favorites));
-            updateFavoriteButton();
-            renderFavorites();
-        }
-        
-        // 更新收藏按钮状态
-        function updateFavoriteButton() {
-            const btn = document.getElementById('favoriteBtn');
-            if (!btn) return;
-            
-            const city = currentResults[currentCityIndex];
-            const isFav = favorites.some(f => f.name === city.name);
-            btn.classList.toggle('active', isFav);
-            btn.innerHTML = isFav ? '❤️' : '🤍';
-        }
-        
-        // 渲染收藏列表
-        function renderFavorites() {
-            const section = document.getElementById('favoritesSection');
-            const list = document.getElementById('favoritesList');
-            
-            if (favorites.length === 0) {
-                section.style.display = 'none';
-                return;
-            }
-            
-            section.style.display = 'block';
-            list.innerHTML = favorites.map(fav => `
-                <div class="favorite-item" onclick="loadFavorite('${fav.name}')">
-                    <div>
-                        <div class="favorite-item-name">${fav.name}</div>
-                        <div style="font-size: 0.8rem; color: #999;">${fav.province} · ${fav.tags.slice(0, 2).join('、')}</div>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <span class="favorite-item-match">${fav.matchScore}%</span>
-                        <button class="favorite-delete" onclick="event.stopPropagation(); deleteFavorite('${fav.name}')">🗑️</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-        
-        // 加载收藏的城市
-        function loadFavorite(cityName) {
-            const city = cities.find(c => c.name === cityName);
-            if (city) {
-                displayResult([city, ...currentResults.filter(c => c.name !== cityName)], 0);
-            }
-        }
-        
-        // 删除收藏
-        function deleteFavorite(cityName) {
-            favorites = favorites.filter(f => f.name !== cityName);
-            localStorage.setItem('cityFavorites', JSON.stringify(favorites));
-            renderFavorites();
-        }
-        
-        // ===== Phase 4: 调整维度功能 =====
-        
-        function toggleAdjustPanel() {
-            const panel = document.getElementById('adjustPanel');
-            const btn = document.getElementById('showAdjustBtn');
-            
-            if (panel.style.display === 'none') {
-                panel.style.display = 'block';
-                btn.style.display = 'none';
-                renderAdjustSliders();
-            } else {
-                panel.style.display = 'none';
-                btn.style.display = 'block';
-            }
-        }
-        
-        function renderAdjustSliders() {
-            const container = document.getElementById('adjustDimensions');
-            const dimensions = [
-                { key: 'pace', name: '节奏', icon: '🕐' },
-                { key: 'food', name: '美食', icon: '🍜' },
-                { key: 'history', name: '历史', icon: '🏛️' },
-                { key: 'tech', name: '科技', icon: '💻' },
-                { key: 'nature', name: '自然', icon: '🌿' },
-                { key: 'nightlife', name: '夜生活', icon: '🌙' },
-                { key: 'shopping', name: '购物', icon: '🛍️' },
-                { key: 'climate', name: '气候', icon: '🌤️' },
-                { key: 'housing', name: '房价', icon: '🏠' },
-                { key: 'greenery', name: '绿化', icon: '🌳' }
-            ];
-            
-            container.innerHTML = dimensions.map(dim => `
-                <div class="adjust-item">
-                    <label>${dim.icon} ${dim.name}</label>
-                    <input type="range" class="adjust-slider" id="adjust-${dim.key}" 
-                           min="0" max="100" value="${userScores[dim.key]}"
-                           oninput="updateAdjustValue('${dim.key}')">
-                    <span class="adjust-value" id="adjust-value-${dim.key}">${userScores[dim.key]}</span>
-                </div>
-            `).join('');
-        }
-        
-        function updateAdjustValue(key) {
-            const value = document.getElementById(`adjust-${key}`).value;
-            document.getElementById(`adjust-value-${key}`).textContent = value;
-        }
-        
-        function recalculateWithAdjustments() {
-            const dimensions = ['pace', 'food', 'history', 'tech', 'nature', 'nightlife', 'shopping', 'climate', 'housing', 'greenery'];
-            
-            dimensions.forEach(key => {
-                const slider = document.getElementById(`adjust-${key}`);
-                if (slider) {
-                    userScores[key] = parseInt(slider.value);
-                }
-            });
-            
-            calculateResult();
-            toggleAdjustPanel();
         }
         
         // ===== 生成粒子背景 =====
